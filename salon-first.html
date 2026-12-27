@@ -4,9 +4,82 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1></h1>
-    
+    <header class="site-header">
+        <nav aria-label="Main navigation">
+            <img class="site-logo" src="Assets/small logo.png" alt="Chloé Hair Studio">
+            <a class="booking-button" href="#booking" aria-label="Book now">
+                <img src="Assets/book now buttn.png" alt="">
+            </a>
+            <div class="nav-links">
+                <a href="#home" aria-current="page">HOME</a>
+                <a href="#gallery">GALLERY</a>
+                <a href="#team">TEAM</a>
+                <a href="#services">SERVICES</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="hero" id="home" aria-label="Chloé Hair Studio">
+            <img class="hero-logo" src="Assets/big logo.png" alt="Chloé Hair Studio">
+        </section>
+        <section class="services-section" id="services">
+            <h1>Services</h1>
+            <div class="service-cards">
+                <article class="service-card">
+                    <img src="Assets/women haircut 1.jpg" alt="Woman with a short brown haircut">
+                    <div class="service-card-content">
+                        <h2>Womens Haircut</h2>
+                        <p>Fixed price for short, medium, and long hair. Iron Curl styling is included in the price.</p>
+                    </div>
+                </article>
+                <article class="service-card">
+                    <img src="Assets/men haircut 1.jpg" alt="Man with a styled dark haircut">
+                    <div class="service-card-content">
+                        <h2>Mens Haircut</h2>
+                        <p>From $45<br>Shampoo and Dry is included</p>
+                    </div>
+                </article>
+                <article class="service-card">
+                    <img src="Assets/color 1.jpg" alt="Man receiving a light hair color treatment">
+                    <div class="service-card-content">
+                        <h2>Color</h2>
+                        <p>If you're unsure whether your desired colour will require bleaching, please feel free to contact us.</p>
+                    </div>
+                </article>
+                <article class="service-card">
+                    <img src="Assets/perm 1.jpg" alt="Long curled hair after a perm">
+                    <div class="service-card-content">
+                        <h2>Perm</h2>
+                        <p>A digital perm uses electric rods to apply heat and curl the hair. Due to the electric rollers, heat is evenly distributed, making the perm last longer.</p>
+                    </div>
+                </article>
+                <article class="service-card">
+                    <img src="Assets/hair extension 1.jpg" alt="Hair extensions being applied">
+                    <div class="service-card-content">
+                        <h2>Hair Extension</h2>
+                        <p>We use premium high-quality hair nano-tip extensions, which are very comfortable and lightweight.</p>
+                    </div>
+                </article>
+                <article class="service-card">
+                    <img src="Assets/treatment 1.jpg" alt="Hair treatment being applied at a salon">
+                    <div class="service-card-content">
+                        <h2>Treatment</h2>
+                        <p>We use Manux Brazilian Keratin products in our treatments.</p>
+                    </div>
+                </article>
+            </div>
+            <img class="view-more" src="Assets/view more button.png" alt="View More">
+        </section>
+        <section class="about-section" id="about">
+            <h2>About Us</h2>
+            <p>At Chloe Hair, we focus on creating a welcoming, relaxed space where you can feel comfortable, listened to, and confident in every visit. Our experienced team takes a thoughtful, personalized approach, ensuring you leave feeling refreshed and well cared for. It's all about quality, consistency, and an experience that makes you feel your best.</p>
+        </section>
+    </main>
 </body>
 </html>

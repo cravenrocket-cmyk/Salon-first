@@ -1,0 +1,186 @@
+:root {
+    --page-gutter: clamp(24px, 8.3333333333vw, 120px);
+    --nav-height: clamp(96px, 8.8194444444vw, 127px);
+    --nav-gap: clamp(16px, 2.2222222222vw, 32px);
+    --nav-font-size: clamp(16px, 1.3888888889vw, 20px);
+    --logo-width: clamp(100px, 12.5vw, 180px);
+}
+
+body {
+    margin: 0 var(--page-gutter);
+}
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+    height: var(--nav-height);
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.site-header nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    margin: 0 var(--page-gutter);
+}
+
+.nav-links {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    gap: var(--nav-gap);
+    transform: translate(-50%, -50%);
+}
+
+.nav-links a {
+    color: #1a1a1a;
+    font: var(--nav-font-size) "Playfair Display", serif;
+    text-decoration: none;
+}
+
+.nav-links a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+}
+
+.booking-button {
+    display: block;
+    margin-left: auto;
+}
+
+.booking-button img {
+    display: block;
+    width: var(--logo-width);
+    height: auto;
+}
+
+.site-logo {
+    display: block;
+    width: var(--logo-width);
+    height: auto;
+}
+
+.hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: calc(100% + var(--page-gutter) + var(--page-gutter));
+    margin-left: calc(0px - var(--page-gutter));
+    min-height: 100vh;
+    background: url("Assets/salon-hero-banner.jpg") center / cover no-repeat;
+}
+
+.hero::before {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 50%);
+    content: "";
+}
+
+.hero-logo {
+    z-index: 1;
+    width: clamp(280px, 50.2777778vw, 724px);
+    max-width: 100%;
+    height: auto;
+    filter: brightness(0) invert(1);
+}
+
+.services-section {
+    scroll-margin-top: var(--nav-height);
+    padding-top: clamp(32px, 4.1666667vw, 60px);
+}
+
+.services-section h1 {
+    margin: 0;
+    font: 400 clamp(36px, 5vw, 72px) "Playfair Display", serif;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.service-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: clamp(16px, 1.3888889vw, 20px);
+    margin-top: clamp(32px, 4.1666667vw, 60px);
+}
+
+.service-card {
+    overflow: hidden;
+    border-radius: 10px;
+    background: #211917;
+    color: #fff;
+    text-align: center;
+    transition: transform 180ms ease;
+}
+
+.service-card:hover {
+    position: relative;
+    z-index: 1;
+    transform: scale(1.02);
+    box-shadow: 0 12px 24px 2px rgb(0 0 0 / 35%);
+}
+
+.service-card > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 386 / 412;
+    object-fit: cover;
+}
+
+.service-card-content {
+    box-sizing: border-box;
+    min-height: 219px;
+    padding: 24px 16px 32px;
+}
+
+.service-card h2 {
+    margin: 0;
+    font: 600 clamp(24px, 2.2222222vw, 32px) / 1.35 "Playfair Display", serif;
+}
+
+.service-card p {
+    max-width: 276px;
+    margin: clamp(10px, 0.9722222vw, 14px) auto 0;
+    font: 500 clamp(14px, 1.1111111vw, 16px) / 25px "Montserrat", sans-serif;
+}
+
+.view-more {
+    display: block;
+    width: clamp(180px, 17.7083333vw, 255px);
+    height: auto;
+    margin: clamp(32px, 4.1666667vw, 60px) auto 0;
+}
+
+.about-section {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% + var(--page-gutter) + var(--page-gutter));
+    min-height: 680px;
+    margin: 100px 0 0 calc(0px - var(--page-gutter));
+    padding: 48px 24px;
+    background: #211917;
+    color: #fff;
+    text-align: center;
+}
+
+.about-section h2 {
+    margin: 0;
+    font: 400 clamp(42px, 5vw, 72px) / 1.2 "Playfair Display", serif;
+    text-transform: uppercase;
+}
+
+.about-section p {
+    max-width: 920px;
+    margin: 28px 0 0;
+    font: 500 clamp(16px, 1.4583333vw, 21px) / 1.8 "Montserrat", sans-serif;
+}
