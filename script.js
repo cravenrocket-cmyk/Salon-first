@@ -1,0 +1,118 @@
+const chloeDialog = document.getElementById("chloe-dialog");
+const chloeInfo = chloeDialog.querySelector(".stylist-dialog-info");
+const chloeInfoScrollArea = chloeDialog.querySelector(".stylist-dialog-info-scroll-area");
+const chloeInfoScrollThumb = chloeDialog.querySelector(".stylist-dialog-info-scroll-thumb");
+const unlockPageScroll = () => document.documentElement.classList.remove("dialog-open");
+
+const reviewDateElements = document.querySelectorAll(".stylist-review-date[datetime]");
+
+const formatRelativeReviewDate = (dateString) => {
+    const [year, month, day] = dateString.split("-").map(Number);
+    const reviewDay = Date.UTC(year, month - 1, day);
+    const today = new Date();
+    const todayDay = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+    const daysAgo = Math.floor((todayDay - reviewDay) / 86400000);
+
+    if (daysAgo < 0) {
+        const daysUntil = -daysAgo;
+        return daysUntil === 1 ? "Tomorrow" : `In ${daysUntil} days`;
+    }
+
+    if (daysAgo === 0) {
+        return "Today";
+    }
+
+    if (daysAgo === 1) {
+        return "1 day ago";
+    }
+
+    if (daysAgo < 7) {
+        return `${daysAgo} days ago`;
+    }
+
+    if (daysAgo < 30) {
+        const weeksAgo = Math.floor(daysAgo / 7);
+        return `${weeksAgo} week${weeksAgo === 1 ? "" : "s"} ago`;
+    }
+
+    if (daysAgo < 365) {
+        const monthsAgo = Math.floor(daysAgo / 30);
+        return `${monthsAgo} month${monthsAgo === 1 ? "" : "s"} ago`;
+    }
+
+    const yearsAgo = Math.floor(daysAgo / 365);
+    return `${yearsAgo} year${yearsAgo === 1 ? "" : "s"} ago`;
+};
+
+const updateRelativeReviewDates = () => {
+    reviewDateElements.forEach((dateElement) => {
+        dateElement.textContent = formatRelativeReviewDate(dateElement.dateTime);
+    });
+};
+
+updateRelativeReviewDates();
+window.setInterval(updateRelativeReviewDates, 60 * 60 * 1000);
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+        updateRelativeReviewDates();
+    }
+});
+
+const updateInfoScrollThumb = () => {
+    const trackHeight = chloeInfoScrollArea.clientHeight;
+    const scrollRange = chloeInfo.scrollHeight - chloeInfo.clientHeight;
+
+    if (trackHeight <= 0 || scrollRange <= 0) {
+        chloeInfoScrollThumb.hidden = true;
+        return;
+    }
+
+    const thumbHeight = Math.min(
+        trackHeight,
+        Math.max(24, trackHeight * chloeInfo.clientHeight / chloeInfo.scrollHeight)
+    );
+    const thumbTravel = trackHeight - thumbHeight;
+    const thumbOffset = thumbTravel * chloeInfo.scrollTop / scrollRange;
+
+    chloeInfoScrollThumb.style.height = `${thumbHeight}px`;
+    chloeInfoScrollThumb.style.transform = `translateY(${thumbOffset}px)`;
+    chloeInfoScrollThumb.hidden = false;
+};
+
+chloeInfo.addEventListener("scroll", updateInfoScrollThumb);
+window.addEventListener("resize", updateInfoScrollThumb);
+
+document.querySelectorAll("[data-dialog-open]").forEach((trigger) => {
+    const dialog = document.getElementById(trigger.dataset.dialogOpen);
+    const closeButton = dialog.querySelector(".stylist-dialog-close");
+
+    trigger.addEventListener("click", () => {
+        dialog.showModal();
+        document.documentElement.classList.add("dialog-open");
+
+        if (dialog === chloeDialog) {
+            updateInfoScrollThumb();
+        }
+    });
+
+    dialog.addEventListener("close", unlockPageScroll);
+    dialog.addEventListener("cancel", unlockPageScroll);
+
+    closeButton.addEventListener("click", () => {
+        dialog.close();
+        unlockPageScroll();
+    });
+
+    dialog.addEventListener("click", (event) => {
+        const bounds = dialog.getBoundingClientRect();
+        const clickedOutside = event.clientX < bounds.left
+            || event.clientX > bounds.right
+            || event.clientY < bounds.top
+            || event.clientY > bounds.bottom;
+
+        if (clickedOutside) {
+            dialog.close();
+            unlockPageScroll();
+        }
+    });
+});

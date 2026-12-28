@@ -10,6 +10,10 @@ body {
     margin: 0 var(--page-gutter);
 }
 
+html.dialog-open {
+    overflow: hidden;
+}
+
 .site-header {
     position: fixed;
     top: 0;
@@ -56,8 +60,8 @@ body {
 
 .booking-button img {
     display: block;
-    width: var(--logo-width);
-    height: auto;
+    width: 145px;
+    height: 54px;
 }
 
 .site-logo {
@@ -96,12 +100,26 @@ body {
     padding-top: clamp(32px, 4.1666667vw, 60px);
 }
 
-.services-section h1 {
+.services-section h1,
+.stylists-section h1 {
     margin: 0;
     font: 400 clamp(36px, 5vw, 72px) "Playfair Display", serif;
     letter-spacing: 0;
     text-align: center;
     text-transform: uppercase;
+}
+
+.stylists-section {
+    box-sizing: border-box;
+    width: calc(100% + var(--page-gutter) + var(--page-gutter));
+    margin-left: calc(0px - var(--page-gutter));
+    padding: 64px var(--page-gutter) 48px;
+    background: #fff;
+    text-align: left;
+}
+
+.stylists-section h1 {
+    text-align: left;
 }
 
 .service-cards {
@@ -179,8 +197,684 @@ body {
     text-transform: uppercase;
 }
 
-.about-section p {
+.about-section p,
+.stylists-section p {
     max-width: 920px;
     margin: 28px 0 0;
     font: 500 clamp(16px, 1.4583333vw, 21px) / 1.8 "Montserrat", sans-serif;
+}
+
+.stylists-section p {
+    width: 690px;
+    max-width: 100%;
+    margin-top: 8px;
+}
+
+.stylist-cards {
+    display: flex;
+    gap: clamp(12px, 1.3888889vw, 20px);
+    margin-top: 34px;
+}
+
+.stylist-card {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.stylist-card:first-child {
+    flex-grow: 1.6;
+}
+
+@media (min-width: 681px) {
+    .stylist-card {
+        transition: flex-grow 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stylist-cards:has(.stylist-card:nth-child(2):hover) .stylist-card:first-child,
+    .stylist-cards:has(.stylist-card:nth-child(2):focus-visible) .stylist-card:first-child,
+    .stylist-cards:has(.stylist-card:nth-child(3):hover) .stylist-card:first-child,
+    .stylist-cards:has(.stylist-card:nth-child(3):focus-visible) .stylist-card:first-child {
+        flex-grow: 1;
+    }
+
+    .stylist-cards:has(.stylist-card:nth-child(2):hover) .stylist-card:nth-child(2),
+    .stylist-cards:has(.stylist-card:nth-child(2):focus-visible) .stylist-card:nth-child(2),
+    .stylist-cards:has(.stylist-card:nth-child(3):hover) .stylist-card:nth-child(3),
+    .stylist-cards:has(.stylist-card:nth-child(3):focus-visible) .stylist-card:nth-child(3) {
+        flex-grow: 1.6;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stylist-card {
+        transition: none;
+    }
+}
+
+.stylist-card {
+    position: relative;
+    overflow: hidden;
+    height: 620px;
+    border-radius: 6px;
+    color: #fff;
+}
+
+.stylist-card:focus-visible {
+    outline: 3px solid #1689f8;
+    outline-offset: 3px;
+}
+
+.stylist-card::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(0 0 0 / 20%), transparent 35%, transparent 60%, rgb(0 0 0 / 35%));
+    content: "";
+}
+
+.stylist-card-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.stylist-card h2 {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    z-index: 1;
+    margin: 0;
+    font: 500 36px "Montserrat", sans-serif;
+}
+
+.stylist-card-action {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 500 20px "Montserrat", sans-serif;
+}
+
+.stylist-card-action img {
+    display: block;
+    width: 30px;
+    height: auto;
+}
+
+@media (max-width: 680px) {
+    .stylist-cards {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+}
+
+.stylist-card-trigger {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.stylist-card-trigger:focus-visible {
+    outline: 3px solid #1689f8;
+    outline-offset: -5px;
+}
+
+.stylist-dialog {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: min(924px, calc(100vw - 32px));
+    height: min(612px, calc(100vh - 32px));
+    max-width: none;
+    max-height: calc(100vh - 32px);
+    margin: auto;
+    overflow: hidden;
+    border: 0;
+    border-radius: 12px;
+    padding: 75px 41px 41px;
+    background: #fbf8f1;
+    color: #171717;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
+.stylist-dialog::backdrop {
+    background: rgb(0 0 0 / 25%);
+}
+
+.stylist-dialog-close {
+    position: absolute;
+    top: 37px;
+    left: 41px;
+    display: grid;
+    place-items: center;
+    width: 37px;
+    height: 37px;
+    border: 0;
+    border-radius: 5px;
+    padding: 0;
+    background: #111;
+    color: #fff;
+    cursor: pointer;
+    font: 34px / 1 "Montserrat", sans-serif;
+}
+
+.stylist-icon-definitions {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.stylist-dialog-content {
+    --stylist-section-gap: 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1.1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: var(--stylist-section-gap);
+    height: 100%;
+    overflow: hidden;
+}
+
+.stylist-profile img {
+    display: block;
+    width: 100%;
+    max-width: 282px;
+    aspect-ratio: 1;
+    margin: 24px auto 20px;
+    border-radius: 50%;
+    box-shadow: 0 7px 7px rgb(0 0 0 / 25%);
+    object-fit: cover;
+}
+
+.stylist-profile h2 {
+    margin: 0;
+    font: 500 36px / 1.2 "Montserrat", sans-serif;
+    text-align: center;
+}
+
+.stylist-profile-role,
+.stylist-profile-location {
+    margin: 10px 0 0;
+    font: 400 20px / 1.3 "Montserrat", sans-serif;
+    text-align: center;
+}
+
+.stylist-profile-location {
+    margin-top: 5px;
+    color: #aaa;
+}
+
+.stylist-languages h3,
+.stylist-reviews h3 {
+    margin: 0 0 24px;
+    font: 500 24px / 1.2 "Montserrat", sans-serif;
+}
+
+.stylist-languages ul {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stylist-languages li {
+    border: 1px solid #e8e5df;
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: #fff;
+    color: #171717;
+    font: 400 20px / 1.2 "Montserrat", sans-serif;
+}
+
+.stylist-reviews {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: visible;
+    margin-left: var(--stylist-section-gap);
+    padding-left: 0;
+}
+
+.stylist-reviews::before {
+    position: absolute;
+    inset: 0 auto 0 calc(0px - var(--stylist-section-gap));
+    width: 3px;
+    background: #e5e0d7;
+    content: "";
+}
+
+.stylist-reviews h3 {
+    white-space: nowrap;
+}
+
+.stylist-rating {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: -10px 0 14px;
+}
+
+.stylist-rating > span:first-child {
+    font: 500 61px / 1 "Montserrat", sans-serif;
+}
+
+.stylist-rating-star {
+    display: flex;
+    align-items: center;
+    color: #f4d900;
+    font: 400 51px / 1 "Montserrat", sans-serif;
+}
+
+.stylist-star-icon {
+    display: block;
+    width: 1em;
+    height: 1em;
+}
+
+.stylist-dialog-info-scroll-area {
+    --review-scrollbar-gap: 8px;
+    --review-scrollbar-width: 3px;
+    position: relative;
+    height: 100%;
+    overflow: visible;
+    min-height: 0;
+}
+
+.stylist-review-list {
+    box-sizing: border-box;
+}
+
+.stylist-dialog-info-scroll-thumb {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--review-scrollbar-width);
+    min-height: 24px;
+    border-radius: 2px;
+    background: #d8d2c8;
+    pointer-events: none;
+}
+
+.stylist-review {
+    margin-bottom: 14px;
+    border: 1px solid #e8e5df;
+    border-radius: 14px;
+    padding: 10px;
+    background: #fff;
+}
+
+.stylist-review h4 {
+    margin: 0;
+    font: 400 17px / 1.2 "Montserrat", sans-serif;
+}
+
+.stylist-no-reviews {
+    margin: 0;
+    color: #999;
+    font: 400 16px / 1.5 "Montserrat", sans-serif;
+}
+
+.stylist-review p {
+    margin: 7px 0 0;
+    color: #999;
+    font: 400 14px / 1.2 "Montserrat", sans-serif;
+}
+
+.stylist-review .stylist-review-stars {
+    display: block;
+    width: 118px;
+    height: 22px;
+    margin-top: 7px;
+    color: #f4d900;
+}
+
+.stylist-dialog--compact {
+    width: min(924px, calc(100vw - 32px));
+    height: min(470px, calc(100vh - 32px));
+    max-height: calc(100vh - 32px);
+    border-radius: 8px;
+    padding: 58px 33px 42px;
+}
+
+.stylist-dialog--compact .stylist-dialog-close {
+    top: 31px;
+    left: 34px;
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    font-size: 26px;
+}
+
+.stylist-dialog--compact .stylist-dialog-content {
+    --stylist-section-gap: 100px;
+    grid-template-columns: 216px minmax(0, 1fr);
+    gap: var(--stylist-section-gap);
+}
+
+.stylist-dialog--compact .stylist-profile img {
+    width: 216px;
+    max-width: 216px;
+    margin: 18px auto 20px;
+    box-shadow: 0 5px 5px rgb(0 0 0 / 25%);
+}
+
+.stylist-dialog--compact .stylist-profile h2 {
+    font-size: 28px;
+}
+
+.stylist-dialog--compact .stylist-profile-role,
+.stylist-dialog--compact .stylist-profile-location {
+    margin-top: 8px;
+    font-size: 16px;
+}
+
+.stylist-dialog--compact .stylist-profile-location {
+    margin-top: 3px;
+}
+
+.stylist-dialog-info {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+    gap: 26px;
+    box-sizing: border-box;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: calc(var(--review-scrollbar-width) + var(--review-scrollbar-gap));
+    scrollbar-width: none;
+}
+
+.stylist-dialog-info::-webkit-scrollbar {
+    display: none;
+}
+
+.stylist-dialog-info-scroll-area::before {
+    position: absolute;
+    inset: 18px auto 15px -50px;
+    width: 2px;
+    background: #e5e0d7;
+    content: "";
+}
+
+.stylist-dialog--compact .stylist-languages h3,
+.stylist-dialog--compact .stylist-reviews h3 {
+    margin-bottom: 18px;
+    font-size: 20px;
+}
+
+.stylist-dialog--compact .stylist-languages ul {
+    gap: 8px;
+}
+
+.stylist-dialog--compact .stylist-languages li {
+    width: 124px;
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 16px;
+}
+
+.stylist-dialog--compact .stylist-reviews {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    margin-left: 0;
+    overflow: visible;
+}
+
+.stylist-dialog--compact .stylist-reviews::before {
+    display: none;
+}
+
+.stylist-dialog--chloe .stylist-rating {
+    gap: 10px;
+    margin: -8px 0 24px;
+}
+
+.stylist-dialog--chloe .stylist-rating > span:first-child {
+    font-size: 42px;
+}
+
+.stylist-dialog--chloe .stylist-rating-star {
+    font-size: 39px;
+}
+
+.stylist-dialog--compact .stylist-languages {
+    flex: 0 0 auto;
+}
+
+.stylist-dialog--chloe .stylist-review-list {
+    height: auto;
+    overflow: visible;
+    padding-right: 0;
+}
+
+.stylist-dialog--chloe .stylist-review {
+    margin: 0 0 36px;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.stylist-dialog--chloe .stylist-review-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stylist-dialog--chloe .stylist-review h4 {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.stylist-dialog--chloe .stylist-review .stylist-review-stars {
+    width: 92px;
+    height: 18px;
+    margin: 0;
+}
+
+.stylist-dialog--chloe .stylist-review p {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.stylist-dialog--chloe .stylist-review .stylist-review-comment + .stylist-review-meta {
+    margin-top: 8px;
+}
+
+.stylist-dialog--chloe .stylist-review .stylist-review-comment {
+    color: #171717;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+@media (max-width: 850px) {
+    .stylist-dialog {
+        width: min(924px, calc(100vw - 32px));
+        height: min(720px, calc(100vh - 24px));
+        max-height: calc(100vh - 24px);
+        border-radius: 7px;
+        padding: 48px 20px 20px;
+    }
+
+    .stylist-dialog-content {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        gap: 10px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+    .stylist-dialog-close {
+        top: 22px;
+        left: 24px;
+        width: 22px;
+        height: 22px;
+        border-radius: 3px;
+        font-size: 20px;
+    }
+
+    .stylist-profile img {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 12px;
+        box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
+    }
+
+    .stylist-profile h2 {
+        font-size: 36px;
+    }
+
+    .stylist-profile-role,
+    .stylist-profile-location {
+        margin-top: 6px;
+        font-size: 20px;
+    }
+
+    .stylist-profile-location {
+        margin-top: 3px;
+    }
+
+    .stylist-languages h3,
+    .stylist-reviews h3 {
+        margin-bottom: 14px;
+    }
+
+    .stylist-languages ul {
+        gap: 8px;
+    }
+
+    .stylist-languages li {
+        border-radius: 6px;
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    .stylist-reviews {
+        overflow: visible;
+        margin-left: 0;
+        border-top: 2px solid #e5e0d7;
+        padding: 16px 0 0;
+    }
+
+    .stylist-reviews::before {
+        display: none;
+    }
+
+    .stylist-rating {
+        gap: 8px;
+        margin: -6px 0 8px;
+    }
+
+    .stylist-rating > span:first-child {
+        font-size: 36px;
+    }
+
+    .stylist-rating-star {
+        font-size: 30px;
+    }
+
+    .stylist-review-list {
+        height: auto;
+        overflow: visible;
+        padding-right: 0;
+    }
+
+    .stylist-review {
+        margin-bottom: 8px;
+        border-radius: 8px;
+        padding: 6px;
+    }
+
+    .stylist-review h4 {
+        font-size: 10px;
+    }
+
+    .stylist-no-reviews {
+        font-size: 12px;
+    }
+
+    .stylist-review p {
+        margin-top: 4px;
+        font-size: 8px;
+    }
+
+    .stylist-review .stylist-review-stars {
+        width: 70px;
+        height: 13px;
+        margin-top: 4px;
+    }
+
+    .stylist-dialog--compact {
+        width: min(696px, calc(100vw - 32px));
+        height: min(720px, calc(100vh - 24px));
+        max-height: calc(100vh - 24px);
+        padding: 48px 20px 20px;
+    }
+
+    .stylist-dialog--compact .stylist-dialog-content {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    .stylist-dialog--compact .stylist-profile img {
+        width: 120px;
+        max-width: 120px;
+        margin: 0 auto 12px;
+        box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
+    }
+
+    .stylist-dialog--compact .stylist-dialog-info {
+        gap: 10px;
+    }
+
+    .stylist-dialog--compact .stylist-dialog-info-scroll-area {
+        height: auto;
+        overflow: visible;
+    }
+
+    .stylist-dialog-info-scroll-area::before {
+        display: none;
+    }
+
+    .stylist-dialog--compact .stylist-dialog-info {
+        height: auto;
+        overflow: visible;
+        padding-right: 0;
+    }
+
+    .stylist-dialog--compact .stylist-reviews {
+        border-top: 2px solid #e5e0d7;
+        padding: 16px 0 0;
+    }
+
+    .stylist-dialog--chloe .stylist-review-list {
+        height: auto;
+        overflow: visible;
+        padding-right: 0;
+    }
+
+    .stylist-dialog--chloe .stylist-dialog-info-scroll-thumb {
+        display: none;
+    }
+
+    .stylist-dialog--chloe .stylist-review {
+        margin-bottom: 16px;
+    }
 }
