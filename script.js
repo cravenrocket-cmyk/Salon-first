@@ -1,7 +1,4 @@
-const chloeDialog = document.getElementById("chloe-dialog");
-const chloeInfo = chloeDialog.querySelector(".stylist-dialog-info");
-const chloeInfoScrollArea = chloeDialog.querySelector(".stylist-dialog-info-scroll-area");
-const chloeInfoScrollThumb = chloeDialog.querySelector(".stylist-dialog-info-scroll-thumb");
+const reviewProfileDialogs = document.querySelectorAll(".stylist-dialog--review-profile");
 const unlockPageScroll = () => document.documentElement.classList.remove("dialog-open");
 
 const reviewDateElements = document.querySelectorAll(".stylist-review-date[datetime]");
@@ -58,29 +55,39 @@ document.addEventListener("visibilitychange", () => {
     }
 });
 
-const updateInfoScrollThumb = () => {
-    const trackHeight = chloeInfoScrollArea.clientHeight;
-    const scrollRange = chloeInfo.scrollHeight - chloeInfo.clientHeight;
+const updateInfoScrollThumb = (dialog) => {
+    const info = dialog.querySelector(".stylist-dialog-info");
+    const scrollArea = dialog.querySelector(".stylist-dialog-info-scroll-area");
+    const scrollThumb = dialog.querySelector(".stylist-dialog-info-scroll-thumb");
+    const trackHeight = scrollArea.clientHeight;
+    const scrollRange = info.scrollHeight - info.clientHeight;
 
     if (trackHeight <= 0 || scrollRange <= 0) {
-        chloeInfoScrollThumb.hidden = true;
+        scrollThumb.hidden = true;
         return;
     }
 
     const thumbHeight = Math.min(
         trackHeight,
-        Math.max(24, trackHeight * chloeInfo.clientHeight / chloeInfo.scrollHeight)
+        Math.max(24, trackHeight * info.clientHeight / info.scrollHeight)
     );
     const thumbTravel = trackHeight - thumbHeight;
-    const thumbOffset = thumbTravel * chloeInfo.scrollTop / scrollRange;
+    const thumbOffset = thumbTravel * info.scrollTop / scrollRange;
 
-    chloeInfoScrollThumb.style.height = `${thumbHeight}px`;
-    chloeInfoScrollThumb.style.transform = `translateY(${thumbOffset}px)`;
-    chloeInfoScrollThumb.hidden = false;
+    scrollThumb.style.height = `${thumbHeight}px`;
+    scrollThumb.style.transform = `translateY(${thumbOffset}px)`;
+    scrollThumb.hidden = false;
 };
 
-chloeInfo.addEventListener("scroll", updateInfoScrollThumb);
-window.addEventListener("resize", updateInfoScrollThumb);
+reviewProfileDialogs.forEach((dialog) => {
+    dialog.querySelector(".stylist-dialog-info").addEventListener("scroll", () => {
+        updateInfoScrollThumb(dialog);
+    });
+});
+
+window.addEventListener("resize", () => {
+    reviewProfileDialogs.forEach(updateInfoScrollThumb);
+});
 
 document.querySelectorAll("[data-dialog-open]").forEach((trigger) => {
     const dialog = document.getElementById(trigger.dataset.dialogOpen);
@@ -90,8 +97,8 @@ document.querySelectorAll("[data-dialog-open]").forEach((trigger) => {
         dialog.showModal();
         document.documentElement.classList.add("dialog-open");
 
-        if (dialog === chloeDialog) {
-            updateInfoScrollThumb();
+        if (dialog.matches(".stylist-dialog--review-profile")) {
+            updateInfoScrollThumb(dialog);
         }
     });
 

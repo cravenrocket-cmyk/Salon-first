@@ -216,6 +216,64 @@ html.dialog-open {
     margin-top: 34px;
 }
 
+.client-reviews-section {
+    box-sizing: border-box;
+    width: calc(100% + var(--page-gutter) + var(--page-gutter));
+    margin-left: calc(0px - var(--page-gutter));
+    padding: clamp(48px, 5.5555556vw, 80px) var(--page-gutter) 72px;
+    background: #fff;
+}
+
+.client-reviews-inner {
+    max-width: 1190px;
+    margin: 0 auto;
+}
+
+.client-reviews-section h2 {
+    max-width: 380px;
+    margin: 0;
+    font: 400 clamp(36px, 4vw, 56px) / 1.1 "Playfair Display", serif;
+    text-transform: uppercase;
+}
+
+.client-review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 26px;
+}
+
+.client-review-card {
+    box-sizing: border-box;
+    display: flex;
+    height: 283px;
+    flex-direction: column;
+    border: 1px solid #e8e5df;
+    border-radius: 8px;
+    padding: 16px;
+    background: #fbf8f1;
+}
+
+.client-review-card h3 {
+    margin: 0;
+    border-bottom: 1px solid #e5e0d7;
+    padding-bottom: 14px;
+    font: 500 24px / 1.2 "Montserrat", sans-serif;
+}
+
+.client-review-card p {
+    margin: 14px 0 0;
+    color: #171717;
+    font: 400 14px / 1.4 "Montserrat", sans-serif;
+}
+
+.client-review-stars {
+    width: 92px;
+    height: 18px;
+    margin-top: auto;
+    color: #f4d900;
+}
+
 .stylist-card {
     flex: 1 1 0;
     min-width: 0;
@@ -640,16 +698,16 @@ html.dialog-open {
     display: none;
 }
 
-.stylist-dialog--chloe .stylist-rating {
+.stylist-dialog--review-profile .stylist-rating {
     gap: 10px;
     margin: -8px 0 24px;
 }
 
-.stylist-dialog--chloe .stylist-rating > span:first-child {
+.stylist-dialog--review-profile .stylist-rating > span:first-child {
     font-size: 42px;
 }
 
-.stylist-dialog--chloe .stylist-rating-star {
+.stylist-dialog--review-profile .stylist-rating-star {
     font-size: 39px;
 }
 
@@ -657,13 +715,13 @@ html.dialog-open {
     flex: 0 0 auto;
 }
 
-.stylist-dialog--chloe .stylist-review-list {
+.stylist-dialog--review-profile .stylist-review-list {
     height: auto;
     overflow: visible;
     padding-right: 0;
 }
 
-.stylist-dialog--chloe .stylist-review {
+.stylist-dialog--review-profile .stylist-review {
     margin: 0 0 36px;
     border: 0;
     border-radius: 0;
@@ -671,40 +729,45 @@ html.dialog-open {
     background: transparent;
 }
 
-.stylist-dialog--chloe .stylist-review-heading {
+.stylist-dialog--review-profile .stylist-review-heading {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
 }
 
-.stylist-dialog--chloe .stylist-review h4 {
+.stylist-dialog--review-profile .stylist-review h4 {
     font-size: 16px;
     font-weight: 500;
 }
 
-.stylist-dialog--chloe .stylist-review .stylist-review-stars {
+.stylist-dialog--review-profile .stylist-review .stylist-review-stars {
     width: 92px;
     height: 18px;
     margin: 0;
 }
 
-.stylist-dialog--chloe .stylist-review p {
+.stylist-dialog--review-profile .stylist-review p {
     margin-top: 12px;
     font-size: 14px;
     line-height: 1.35;
 }
 
-.stylist-dialog--chloe .stylist-review .stylist-review-comment + .stylist-review-meta {
+.stylist-dialog--review-profile .stylist-review .stylist-review-comment + .stylist-review-meta {
     margin-top: 8px;
 }
 
-.stylist-dialog--chloe .stylist-review .stylist-review-comment {
+.stylist-dialog--review-profile .stylist-review .stylist-review-comment {
     color: #171717;
     font-size: 15px;
     line-height: 1.4;
 }
 
 @media (max-width: 850px) {
+    .client-review-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .stylist-dialog {
         width: min(924px, calc(100vw - 32px));
         height: min(720px, calc(100vh - 24px));
@@ -864,17 +927,23 @@ html.dialog-open {
         padding: 16px 0 0;
     }
 
-    .stylist-dialog--chloe .stylist-review-list {
+    .stylist-dialog--review-profile .stylist-review-list {
         height: auto;
         overflow: visible;
         padding-right: 0;
     }
 
-    .stylist-dialog--chloe .stylist-dialog-info-scroll-thumb {
+    .stylist-dialog--review-profile .stylist-dialog-info-scroll-thumb {
         display: none;
     }
 
-    .stylist-dialog--chloe .stylist-review {
+    .stylist-dialog--review-profile .stylist-review {
         margin-bottom: 16px;
+    }
+}
+
+@media (max-width: 560px) {
+    .client-review-grid {
+        grid-template-columns: 1fr;
     }
 }
