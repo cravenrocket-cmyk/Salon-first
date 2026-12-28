@@ -116,26 +116,49 @@
         </section>
         <section class="client-reviews-section" id="reviews" aria-labelledby="client-reviews-title">
             <div class="client-reviews-inner">
-                <h2 id="client-reviews-title">REVIEWS FROM OUR CLIENTS</h2>
+                <h2 id="client-reviews-title">REVIEWS FROM<br>OUR CLIENTS</h2>
                 <div class="client-review-grid">
-                    <article class="client-review-card">
+                    <article class="client-review-card client-review-card--truncated">
                         <h3>이건희</h3>
-                        <p>I was so satisfied because you cut my daughter's hair so beautifully! Everyone kept asking where we got it done, so I'm leaving a review to express my gratitude 😍</p>
-                        <svg class="client-review-stars" viewBox="0 0 128 24" role="img" aria-label="5 out of 5 stars"><use href="#stylist-rounded-stars"></use></svg>
+                        <p>I was so satisfied because you cut my daughter's hair so beautifully! Everyone kept asking where we got it done, so I'm leaving a review to express my gratitude 😍<br><br>My daughter kept looking in the mirror after getting her hair done, so she must have liked it too 😊<br><br>I was grateful that Teacher Kim Su-in was so kind to my daughter and paid meticulous attention to ensure she could feel comfortable while getting her hair done.<br><br>I liked it even more because she gave a beautiful cut and did a neat job with the final styling. 👍👍👍<br><br>Teacher Su-in is kind and really brings out the style I wanted! She is meticulous and so skilled that I want to visit again next time 😊</p>
+                        <div class="client-review-footer">
+                            <svg class="client-review-stars" viewBox="0 0 128 24" role="img" aria-label="5 out of 5 stars"><use href="#stylist-rounded-stars"></use></svg>
+                            <button class="client-review-expand" type="button" aria-label="Read full review by 이건희" aria-haspopup="dialog" aria-controls="client-review-dialog" data-review-expand>
+                                <img src="Assets/expand.png" alt="">
+                            </button>
+                        </div>
                     </article>
                     <article class="client-review-card">
                         <h3>Farheen Rahman</h3>
                         <p>Thank you Chloe, for cutting my hair soo beautifully. I have never cut my hair in NZ before so I was a bit scared. But it all turned out fine. Very clean, skilled and dedicated hairdressers &lt;3 Will come again :)</p>
-                        <svg class="client-review-stars" viewBox="0 0 128 24" role="img" aria-label="5 out of 5 stars"><use href="#stylist-rounded-stars"></use></svg>
+                        <div class="client-review-footer">
+                            <svg class="client-review-stars" viewBox="0 0 128 24" role="img" aria-label="5 out of 5 stars"><use href="#stylist-rounded-stars"></use></svg>
+                            <button class="client-review-expand" type="button" aria-label="Read full review by Farheen Rahman" aria-haspopup="dialog" aria-controls="client-review-dialog" data-review-expand>
+                                <img src="Assets/expand.png" alt="">
+                            </button>
+                        </div>
                     </article>
-                    <article class="client-review-card">
+                    <article class="client-review-card client-review-card--truncated">
                         <h3>나이랑</h3>
-                        <p>I got a tone-down hair dye and I absolutely love it!! This place is seriously a hair hotspot~ I really recommend you visit! The stylist here has amazing taste.</p>
-                        <svg class="client-review-stars" viewBox="0 0 128 24" role="img" aria-label="5 out of 5 stars"><use href="#stylist-rounded-stars"></use></svg>
+                        <p>I got a tone-down hair dye and I absolutely love it!! This place is seriously a hair hotspot~ I really recommend you visit!! The stylist here has amazing taste.<br><br>I'm even more satisfied because they did exactly the style I wanted lol. I think there might be people who haven't been here at all, but there won't be anyone who goes just once!! I'm 100% willing to visit again 🙌 I'll be back next time for a perm !!!!!!</p>
+                        <div class="client-review-footer">
+                            <svg class="client-review-stars" viewBox="0 0 128 24" role="img" aria-label="5 out of 5 stars"><use href="#stylist-rounded-stars"></use></svg>
+                            <button class="client-review-expand" type="button" aria-label="Read full review by 나이랑" aria-haspopup="dialog" aria-controls="client-review-dialog" data-review-expand>
+                                <img src="Assets/expand.png" alt="">
+                            </button>
+                        </div>
                     </article>
                 </div>
             </div>
         </section>
+        <dialog class="stylist-dialog client-review-dialog" id="client-review-dialog" aria-labelledby="client-review-dialog-title">
+            <button class="stylist-dialog-close" type="button" aria-label="Close review">×</button>
+            <div class="client-review-dialog-content">
+                <h2 id="client-review-dialog-title"></h2>
+                <div class="client-review-dialog-text"></div>
+                <div class="client-review-dialog-rating"></div>
+            </div>
+        </dialog>
         <svg class="stylist-icon-definitions" aria-hidden="true">
             <symbol id="stylist-rounded-star" viewBox="0 0 24 24">
                 <path d="M12 2.15 14.86 7.95 21.26 8.88 16.63 13.39 17.72 19.76 12 16.75 6.28 19.76 7.37 13.39 2.74 8.88 9.14 7.95Z" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"></path>

@@ -123,3 +123,43 @@ document.querySelectorAll("[data-dialog-open]").forEach((trigger) => {
         }
     });
 });
+
+const reviewDialog = document.getElementById("client-review-dialog");
+const reviewDialogCloseButton = reviewDialog.querySelector(".stylist-dialog-close");
+
+document.querySelectorAll("[data-review-expand]").forEach((button) => {
+    const card = button.closest(".client-review-card");
+
+    button.addEventListener("click", () => {
+        reviewDialog.querySelector("#client-review-dialog-title").textContent = card.querySelector("h3").textContent;
+        const comment = card.querySelector("p").cloneNode(true);
+        comment.className = "client-review-dialog-comment";
+        reviewDialog.querySelector(".client-review-dialog-text").replaceChildren(comment);
+        reviewDialog.querySelector(".client-review-dialog-rating").replaceChildren(
+            card.querySelector(".client-review-stars").cloneNode(true)
+        );
+        reviewDialog.showModal();
+        document.documentElement.classList.add("dialog-open");
+    });
+});
+
+reviewDialog.addEventListener("close", unlockPageScroll);
+reviewDialog.addEventListener("cancel", unlockPageScroll);
+
+reviewDialogCloseButton.addEventListener("click", () => {
+    reviewDialog.close();
+    unlockPageScroll();
+});
+
+reviewDialog.addEventListener("click", (event) => {
+    const bounds = reviewDialog.getBoundingClientRect();
+    const clickedOutside = event.clientX < bounds.left
+        || event.clientX > bounds.right
+        || event.clientY < bounds.top
+        || event.clientY > bounds.bottom;
+
+    if (clickedOutside) {
+        reviewDialog.close();
+        unlockPageScroll();
+    }
+});
