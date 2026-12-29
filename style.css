@@ -21,7 +21,7 @@ html.dialog-open {
     z-index: 1000;
     width: 100%;
     height: var(--nav-height);
-    background-color: rgba(255, 255, 255, 0.8);
+    background-color: rgba(255, 255, 255, 0.9);
 }
 
 .site-header nav {
@@ -100,13 +100,259 @@ html.dialog-open {
     padding-top: clamp(32px, 4.1666667vw, 60px);
 }
 
+.services-page {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--nav-height));
+    margin-top: var(--nav-height);
+    padding-top: clamp(32px, 4.1666667vw, 60px);
+}
+
+.services-page-header {
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 5;
+    flex: 0 0 auto;
+    background: #fff;
+}
+
+.service-scroll-area {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: calc(100% + var(--page-gutter));
+    margin: 24px 0 0 calc(0px - var(--page-gutter));
+    padding-left: var(--page-gutter);
+    overflow-y: auto;
+}
+
 .services-section h1,
+.services-page h1,
 .stylists-section h1 {
     margin: 0;
     font: 400 clamp(36px, 5vw, 72px) "Playfair Display", serif;
     letter-spacing: 0;
     text-align: center;
     text-transform: uppercase;
+}
+
+.services-page h1 {
+    text-align: left;
+}
+
+.service-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(8px, 1.3888889vw, 20px);
+    margin: clamp(24px, 2.7777778vw, 40px) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.service-filters a {
+    display: inline-block;
+    border: 1px solid #d2d2d2;
+    border-radius: 3px;
+    padding: 3px 10px;
+    color: #1a1a1a;
+    font: 400 clamp(14px, 1.6666667vw, 24px) / 1.2 "Montserrat", sans-serif;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.service-filters a:hover,
+.service-filters a[aria-current="location"] {
+    border-color: #211917;
+    background-color: #211917;
+    color: #fff;
+}
+
+.service-filters a:focus-visible {
+    outline: 2px solid #211917;
+    outline-offset: 3px;
+}
+
+.service-categories {
+    max-width: 992px;
+    margin-top: 40px;
+}
+
+.service-category + .service-category {
+    margin-top: 28px;
+}
+
+.service-category {
+    scroll-margin-top: 20px;
+}
+
+.service-category h2 {
+    margin: 0 0 12px;
+    color: #1a1a1a;
+    font: 600 24px / 32px "Playfair Display", serif;
+}
+
+.service-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 488px), 488px));
+    gap: 12px 16px;
+}
+
+.service-detail-card {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    padding: 16px;
+    border: 1px solid #c1c1c1;
+    border-radius: 12px;
+    color: #1a1a1a;
+    cursor: pointer;
+    transform-origin: left center;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.service-detail-card:hover,
+.service-detail-card:focus-visible {
+    z-index: 1;
+    transform: scale(1.02);
+    box-shadow: 0 12px 24px 2px rgb(0 0 0 / 25%);
+}
+
+.service-detail-card:focus-visible {
+    outline: 2px solid #211917;
+    outline-offset: 2px;
+}
+
+.service-detail-content {
+    width: 455px;
+    max-width: 100%;
+}
+
+.service-detail-card h3 {
+    width: 100%;
+    margin: 0;
+    font: 600 16px / 20px "Montserrat", sans-serif;
+}
+
+.service-duration {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 8px 0 0;
+    color: #000;
+    font: 400 12px / 16px "Montserrat", sans-serif;
+}
+
+.service-duration img {
+    display: block;
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+}
+
+.service-description {
+    display: -webkit-box;
+    overflow: hidden;
+    width: 100%;
+    margin: 12px 0 0;
+    color: #858585;
+    font: 400 13px / 23px "Montserrat", sans-serif;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.service-dialog {
+    position: fixed;
+    box-sizing: border-box;
+    width: min(680px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100vh - 32px);
+    margin: auto;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 10px;
+    padding: 40px 44px 28px;
+    background: #fff;
+    color: #1a1a1a;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 20%);
+}
+
+.service-dialog::backdrop {
+    background: rgb(0 0 0 / 80%);
+}
+
+.service-dialog h2 {
+    margin: 0;
+    padding-right: 24px;
+    font: 600 20px / 1.2 "Montserrat", sans-serif;
+}
+
+.service-dialog .service-duration {
+    margin: 16px 0 24px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.service-dialog .service-description {
+    display: block;
+    overflow: visible;
+    margin: 0;
+    font: 400 14px / 20px "Montserrat", sans-serif;
+    -webkit-box-orient: initial;
+    -webkit-line-clamp: unset;
+}
+
+.service-dialog #service-dialog-detail {
+    margin-top: 16px;
+    white-space: pre-line;
+}
+
+.service-dialog #service-dialog-detail[hidden] {
+    display: none;
+}
+
+.service-dialog-close {
+    position: absolute;
+    top: 38px;
+    right: 36px;
+    display: grid;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    border: 0;
+    border-radius: 3px;
+    padding: 0;
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+    font: 400 23px / 1 "Montserrat", sans-serif;
+}
+
+.service-dialog-booking {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 254.44px;
+    max-width: 100%;
+    height: 53.53px;
+    margin-top: 32px;
+    border: 2px solid #000;
+    background: #000;
+    box-shadow: inset 0 0 0 2px #fff;
+    color: #fff;
+    font: 400 16px / 1 "Playfair Display", serif;
+    text-decoration: none;
+}
+
+.service-dialog-close:focus-visible,
+.service-dialog-booking:focus-visible {
+    outline: 2px solid #211917;
+    outline-offset: 3px;
 }
 
 .stylists-section {
@@ -398,6 +644,14 @@ html.dialog-open {
     padding: 48px 0 46px;
 }
 
+.services-page-footer .site-footer-inner {
+    width: calc(100% - var(--page-gutter) - var(--page-gutter));
+}
+
+.services-page-footer {
+    margin-top: 24px;
+}
+
 .footer-brand {
     display: flex;
     flex-direction: column;
@@ -618,8 +872,14 @@ html.dialog-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .stylist-card {
+    .stylist-card,
+    .service-detail-card {
         transition: none;
+    }
+
+    .service-detail-card:hover,
+    .service-detail-card:focus-visible {
+        transform: none;
     }
 }
 
@@ -949,7 +1209,7 @@ html.dialog-open {
 .stylist-dialog--compact .stylist-profile-role,
 .stylist-dialog--compact .stylist-profile-location {
     margin-top: 8px;
-    font-size: 16px;
+    font-size: 14px;
 }
 
 .stylist-dialog--compact .stylist-profile-location {
@@ -1000,6 +1260,10 @@ html.dialog-open {
     font-size: 16px;
 }
 
+.stylist-dialog--compact .stylist-no-reviews {
+    font-size: 14px;
+}
+
 .stylist-dialog--compact .stylist-reviews {
     display: flex;
     flex: 0 0 auto;
@@ -1045,9 +1309,9 @@ html.dialog-open {
 
 .stylist-dialog--review-profile .stylist-review-heading {
     display: flex;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 4px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
 }
 
 .stylist-dialog--review-profile .stylist-review h4 {
@@ -1073,7 +1337,7 @@ html.dialog-open {
 
 .stylist-dialog--review-profile .stylist-review .stylist-review-comment {
     color: #171717;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.4;
 }
 
@@ -1306,5 +1570,34 @@ html.dialog-open {
 
     .location-hours dl {
         width: 100%;
+    }
+}
+
+@media (max-width: 1200px) {
+    .services-page-footer {
+        height: auto;
+    }
+
+    .services-page-footer .site-footer-inner {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px;
+        height: auto;
+        padding: 48px var(--page-gutter);
+    }
+}
+
+@media (max-width: 560px) {
+    .services-page-footer .site-footer-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .service-dialog {
+        padding: 32px 24px 28px;
+    }
+
+    .service-dialog-close {
+        top: 30px;
+        right: 24px;
     }
 }
