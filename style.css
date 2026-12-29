@@ -126,7 +126,7 @@ html.dialog-open {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: clamp(16px, 1.3888889vw, 20px);
-    margin-top: clamp(32px, 4.1666667vw, 60px);
+    margin-top: 40px;
 }
 
 .service-card {
@@ -204,6 +204,10 @@ html.dialog-open {
     font: 500 clamp(16px, 1.4583333vw, 21px) / 1.8 "Montserrat", sans-serif;
 }
 
+.about-section p {
+    margin-top: 40px;
+}
+
 .stylists-section p {
     width: 690px;
     max-width: 100%;
@@ -220,13 +224,13 @@ html.dialog-open {
     box-sizing: border-box;
     width: calc(100% + var(--page-gutter) + var(--page-gutter));
     margin-left: calc(0px - var(--page-gutter));
-    padding: clamp(48px, 5.5555556vw, 80px) var(--page-gutter) 72px;
+    padding: clamp(48px, 5.5555556vw, 80px) var(--page-gutter) 0;
     background: #fff;
 }
 
 .client-reviews-inner {
-    max-width: 1190px;
-    margin: 0 auto;
+    width: 100%;
+    margin: 0;
 }
 
 .client-reviews-section h2 {
@@ -241,11 +245,241 @@ html.dialog-open {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
+    margin-top: 40px;
+}
+
+.google-review-button {
+    display: block;
+    width: fit-content;
+    margin: 46px auto 0;
+}
+
+.google-review-button img {
+    display: block;
+    width: 260px;
+    height: auto;
+}
+
+.location-section {
+    box-sizing: border-box;
+    width: calc(100% + var(--page-gutter) + var(--page-gutter));
+    margin-left: calc(0px - var(--page-gutter));
+    padding: clamp(48px, 5.5555556vw, 80px) var(--page-gutter) clamp(48px, 5.5555556vw, 80px);
+    background: #fff;
+}
+
+.location-section h2 {
+    margin: 0;
+    font: 400 clamp(36px, 5vw, 72px) / 1.1 "Playfair Display", serif;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.location-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 792px) 386px;
+    gap: 24px;
     margin-top: 26px;
+}
+
+.location-map-details {
+    min-width: 0;
+}
+
+.location-map {
+    display: block;
+    width: 100%;
+    height: 402px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.location-address {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 17px;
+    margin: 24px 0 0;
+    font: 400 14px / 17px "Montserrat", sans-serif;
+}
+
+.location-address + .location-address {
+    margin-top: 16px;
+}
+
+.location-address img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.location-hours {
+    box-sizing: border-box;
+    width: 386px;
+    height: 402px;
+    border-radius: 8px;
+    padding: 32px 40px;
+    background: #fbf8f1;
+}
+
+.location-hours h3 {
+    margin: 0;
+    border-bottom: 1px solid #e5e0d7;
+    padding-bottom: 16px;
+    font: 600 24px / 1.2 "Montserrat", sans-serif;
+}
+
+.location-hours dl,
+.location-hours dl div {
+    margin: 0;
+}
+
+.location-hours dl {
+    width: 300px;
+    height: 291px;
+    margin-top: 16px;
+}
+
+.location-hours dl div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 41.57px;
+}
+
+.location-hours dt,
+.location-hours dd {
+    font: 400 20px / 41.57px "Montserrat", sans-serif;
+}
+
+.location-hours dt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.location-hours dt span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffb51c;
+}
+
+.location-hours dl div:not(:nth-child(1)) dt span {
+    background: #5be25b;
+}
+
+.location-hours dl div:first-child dt span,
+.location-hours dl div:last-child dt span {
+    background: #d9d9d9;
+}
+
+.location-hours dd {
+    margin: 0;
+}
+
+.site-footer {
+    box-sizing: border-box;
+    width: calc(100% + var(--page-gutter) + var(--page-gutter));
+    height: 341px;
+    margin-left: calc(0px - var(--page-gutter));
+    background: #211917;
+    color: #fff;
+}
+
+.site-footer-inner {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 302px 172px 260px 230px;
+    justify-content: space-between;
+    max-width: 1200px;
+    height: 341px;
+    margin: 0 auto;
+    padding: 48px 0 46px;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-brand img {
+    width: 302px;
+    height: 194px;
+    object-fit: contain;
+}
+
+.footer-brand p {
+    margin: auto 0 0;
+    font: 400 14px / 17px "Montserrat", sans-serif;
+}
+
+.site-footer {
+    position: relative;
+}
+
+.site-footer::after {
+    position: absolute;
+    right: var(--page-gutter);
+    bottom: 76px;
+    left: var(--page-gutter);
+    height: 1px;
+    background: rgb(255 255 255 / 25%);
+    content: "";
+}
+
+.site-footer h2 {
+    margin: 0 0 38px;
+    font: 400 32px / 43px "Playfair Display", serif;
+}
+
+.footer-contact,
+.footer-location,
+.footer-social {
+    padding-top: 0;
+}
+
+.footer-contact {
+    white-space: nowrap;
+}
+
+.footer-contact a,
+.footer-location address,
+.footer-social a {
+    color: #fff;
+    font: 400 16px / 23px "Montserrat", sans-serif;
+    text-decoration: none;
+}
+
+.footer-location address {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    font-style: normal;
+}
+
+.footer-social {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-social a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+}
+
+.footer-social-icon {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
 }
 
 .client-review-card {
     box-sizing: border-box;
+    position: relative;
     display: flex;
     height: 250px;
     flex-direction: column;
@@ -253,6 +487,13 @@ html.dialog-open {
     border-radius: 8px;
     padding: 16px;
     background: #fbf8f1;
+    transition: transform 180ms ease;
+}
+
+.client-review-card:hover {
+    z-index: 1;
+    transform: scale(1.02);
+    box-shadow: 0 12px 24px 2px rgb(0 0 0 / 35%);
 }
 
 .client-review-card h3 {
@@ -289,9 +530,12 @@ html.dialog-open {
 }
 
 .client-review-expand {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
     display: block;
-    width: 30px;
-    height: 30px;
+    width: 100%;
+    height: 100%;
     border: 0;
     padding: 0;
     background: transparent;
@@ -299,9 +543,11 @@ html.dialog-open {
 }
 
 .client-review-expand img {
-    display: block;
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    width: 30px;
+    height: 30px;
 }
 
 .client-review-expand:focus-visible {
@@ -836,6 +1082,31 @@ html.dialog-open {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .location-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .location-map {
+        height: auto;
+        aspect-ratio: 792 / 402;
+    }
+
+    .location-hours {
+        width: 386px;
+        max-width: 100%;
+    }
+
+    .site-footer {
+        height: auto;
+    }
+
+    .site-footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px;
+        height: auto;
+        padding: 48px var(--page-gutter);
+    }
+
     .stylist-dialog {
         width: min(924px, calc(100vw - 32px));
         height: min(720px, calc(100vh - 24px));
@@ -1013,5 +1284,27 @@ html.dialog-open {
 @media (max-width: 560px) {
     .client-review-grid {
         grid-template-columns: 1fr;
+    }
+
+    .site-footer-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand img {
+        width: 240px;
+        height: 154px;
+    }
+
+    .location-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .location-hours {
+        height: auto;
+        padding: 24px;
+    }
+
+    .location-hours dl {
+        width: 100%;
     }
 }
