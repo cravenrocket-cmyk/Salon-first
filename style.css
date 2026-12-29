@@ -375,6 +375,29 @@ html.dialog-open {
     margin-top: 40px;
 }
 
+@media (min-width: 1440px) {
+    body.home-page {
+        box-sizing: border-box;
+        width: calc(100% - var(--page-gutter) - var(--page-gutter));
+        max-width: 1200px;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .home-page .site-header {
+        left: 50%;
+        max-width: 1440px;
+        transform: translateX(-50%);
+    }
+
+    .service-cards {
+        max-width: 1200px;
+        margin-right: auto;
+        margin-left: auto;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 .service-card {
     overflow: hidden;
     border-radius: 10px;
