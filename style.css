@@ -462,8 +462,12 @@ html.dialog-open {
 
 .service-dialog .service-duration {
     margin: 16px 0 24px;
-    font-size: 14px;
-    line-height: 20px;
+    font: 600 20px / 1.2 "Montserrat", sans-serif;
+}
+
+.service-dialog .service-duration img {
+    width: 16px;
+    height: 16px;
 }
 
 .service-dialog .service-description {
@@ -486,11 +490,11 @@ html.dialog-open {
 
 .service-dialog-close {
     position: absolute;
-    top: 38px;
+    top: 32px;
     right: 36px;
     display: grid;
-    width: 24px;
-    height: 24px;
+    width: 40px;
+    height: 40px;
     place-items: center;
     border: 0;
     border-radius: 3px;
@@ -498,7 +502,7 @@ html.dialog-open {
     background: #000;
     color: #fff;
     cursor: pointer;
-    font: 400 23px / 1 "Montserrat", sans-serif;
+    font: 400 32px / 1 "Montserrat", sans-serif;
 }
 
 .service-dialog-booking {
@@ -573,14 +577,6 @@ html.dialog-open {
     background: #211917;
     color: #fff;
     text-align: center;
-    transition: transform 180ms ease;
-}
-
-.service-card:hover {
-    position: relative;
-    z-index: 1;
-    transform: scale(1.02);
-    box-shadow: 0 12px 24px 2px rgb(0 0 0 / 35%);
 }
 
 .service-card > img {
@@ -2127,7 +2123,7 @@ html.dialog-open {
     }
 
     .service-dialog-close {
-        top: 16px;
+        top: 26px;
         right: 16px;
         width: 36px;
         height: 36px;
@@ -2235,6 +2231,10 @@ html.dialog-open {
         width: 36px;
         height: 36px;
         font-size: 28px;
+    }
+
+    .service-dialog-close {
+        top: 34px;
     }
 }
 
