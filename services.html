@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:wght@400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="site-nav.js" defer></script>
     <script src="services.js" defer></script>
 </head>
 <body>
@@ -19,8 +20,20 @@
             </a>
             <div class="nav-links">
                 <a href="salon-first.html#home">HOME</a>
-                <a href="salon-first.html#gallery">GALLERY</a>
+                <a href="gallery.html">GALLERY</a>
                 <a href="services.html" aria-current="page">SERVICES</a>
+            </div>
+            <div class="site-menu">
+                <button class="site-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-menu-panel">
+                    <span class="site-menu-icon" aria-hidden="true"><span></span></span>
+                </button>
+                <button class="site-menu-backdrop" type="button" aria-label="Close navigation menu"></button>
+                <div class="site-menu-panel" id="site-menu-panel" aria-hidden="true">
+                    <a href="salon-first.html#home">HOME</a>
+                    <a href="gallery.html">GALLERY</a>
+                    <a href="services.html" aria-current="page">SERVICES</a>
+                    <a class="site-menu-booking" href="salon-first.html#booking">BOOK NOW</a>
+                </div>
             </div>
         </nav>
     </header>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Chloé Hair Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="site-nav.js" defer></script>
+    <script src="gallery.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav aria-label="Main navigation">
+            <img class="site-logo" src="Assets/small logo.png" alt="Chloé Hair Studio">
+            <a class="booking-button" href="salon-first.html#booking" aria-label="Book now">
+                <img src="Assets/book now buttn.png" alt="">
+            </a>
+            <div class="nav-links">
+                <a href="salon-first.html#home">HOME</a>
+                <a href="gallery.html#gallery" aria-current="page">GALLERY</a>
+                <a href="services.html">SERVICES</a>
+            </div>
+            <div class="site-menu">
+                <button class="site-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-menu-panel">
+                    <span class="site-menu-icon" aria-hidden="true"><span></span></span>
+                </button>
+                <button class="site-menu-backdrop" type="button" aria-label="Close navigation menu"></button>
+                <div class="site-menu-panel" id="site-menu-panel" aria-hidden="true">
+                    <a href="salon-first.html#home">HOME</a>
+                    <a href="gallery.html#gallery" aria-current="page">GALLERY</a>
+                    <a href="services.html">SERVICES</a>
+                    <a class="site-menu-booking" href="salon-first.html#booking">BOOK NOW</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="gallery-page">
+        <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+            <h1 class="visually-hidden" id="gallery-title">Gallery</h1>
+            <article class="gallery-service-row">
+                <div class="gallery-service-copy">
+                    <h2>Women’s Haircut</h2>
+                    <p>Fixed price for short, medium, and long hair. Iron Curl styling is included in the price.</p>
+                    <p>Additional time of about 15 minutes may be required depending on the hair length and style without charges.</p>
+                    <a class="gallery-service-booking" href="salon-first.html#booking">Book Now</a>
+                </div>
+                <div class="before-after-comparison">
+                    <img class="before-after-image" src="Assets/womens haircut after.jpg" alt="Women's haircut after the service">
+                    <div class="before-after-image-before">
+                        <img class="before-after-image" src="Assets/womens haircut before.jpg" alt="Women's haircut before the service">
+                    </div>
+                    <span class="before-after-divider" aria-hidden="true"><span></span></span>
+                    <input class="before-after-slider" type="range" min="0" max="100" value="50" aria-label="Before and after comparison for women's haircut" data-before-after-slider>
+                    <span class="before-after-label before-after-label--before" aria-hidden="true">Before</span>
+                    <span class="before-after-label before-after-label--after" aria-hidden="true">After</span>
+                </div>
+            </article>
+            <article class="gallery-service-row gallery-service-row--image-first">
+                <div class="before-after-comparison">
+                    <img class="before-after-image" src="Assets/mens haircut after.jpg" alt="Men's haircut after the service">
+                    <div class="before-after-image-before">
+                        <img class="before-after-image" src="Assets/mens haircut before.jpg" alt="Men's haircut before the service">
+                    </div>
+                    <span class="before-after-divider" aria-hidden="true"><span></span></span>
+                    <input class="before-after-slider" type="range" min="0" max="100" value="50" aria-label="Before and after comparison for men's haircut" data-before-after-slider>
+                    <span class="before-after-label before-after-label--before" aria-hidden="true">Before</span>
+                    <span class="before-after-label before-after-label--after" aria-hidden="true">After</span>
+                </div>
+                <div class="gallery-service-copy">
+                    <h2>Men’s Haircut</h2>
+                    <p>Shampoo and Dry is included in the price.</p>
+                    <a class="gallery-service-booking" href="salon-first.html#booking">Book Now</a>
+                </div>
+            </article>
+            <article class="gallery-service-row">
+                <div class="gallery-service-copy">
+                    <h2>Color</h2>
+                    <p>Price and time may vary depending on your hair length and the colour you want to achieve. If you're unsure whether your desired colour will require bleaching, please feel free to contact us.</p>
+                    <a class="gallery-service-booking" href="salon-first.html#booking">Book Now</a>
+                </div>
+                <img class="gallery-service-image" src="Assets/color.png" alt="Hair colour treatment in progress">
+            </article>
+            <article class="gallery-service-row gallery-service-row--image-first">
+                <img class="gallery-service-image" src="Assets/perm before.png" alt="Hair before a perm service">
+                <div class="gallery-service-copy">
+                    <h2>Perms</h2>
+                    <p>The price and time may vary depending on the thickness and length of your hair.</p>
+                    <p>If your hair is bleached or still has any remaining bleached sections, perm services are not possible.</p>
+                    <a class="gallery-service-booking" href="salon-first.html#booking">Book Now</a>
+                </div>
+            </article>
+            <article class="gallery-service-row">
+                <div class="gallery-service-copy">
+                    <h2>Hair Extension</h2>
+                    <p>We use premium high-quality hair nano-tip extensions, which are very comfortable and lightweight. They cause minimal pressure, so you can comfortably lie down or rest your head without much discomfort.</p>
+                    <p>Perm or colour services can be done before the extension, and both the length and overall design can be customised to suit your preferred style.</p>
+                    <a class="gallery-service-booking" href="salon-first.html#booking">Book Now</a>
+                </div>
+                <div class="before-after-comparison">
+                    <img class="before-after-image" src="Assets/womens extensions after.jpg" alt="Women's hair extensions after the service">
+                    <div class="before-after-image-before">
+                        <img class="before-after-image" src="Assets/womens hair extnsion before.jpg" alt="Women's hair before the extension service">
+                    </div>
+                    <span class="before-after-divider" aria-hidden="true"><span></span></span>
+                    <input class="before-after-slider" type="range" min="0" max="100" value="50" aria-label="Before and after comparison for women's hair extensions" data-before-after-slider>
+                    <span class="before-after-label before-after-label--before" aria-hidden="true">Before</span>
+                    <span class="before-after-label before-after-label--after" aria-hidden="true">After</span>
+                </div>
+            </article>
+        </section>
+    </main>
+    <footer class="site-footer services-page-footer" role="contentinfo">
+        <div class="site-footer-inner">
+            <div class="footer-brand">
+                <img src="Assets/big logo.png" alt="Chloé Hair Studio">
+                <p>© 2027 CHLOE HAIR. All rights reserved.</p>
+            </div>
+            <section class="footer-contact" aria-labelledby="footer-contact-title">
+                <h2 id="footer-contact-title">CONTCT US</h2>
+                <a href="tel:+6492307266">021 230 7266</a>
+            </section>
+            <section class="footer-location" aria-labelledby="footer-location-title">
+                <h2 id="footer-location-title">LOCATION</h2>
+                <address>
+                    <span>(EN) 50 Courthouse Lane,<br>Auckland Cbd, Auckland</span>
+                    <span>(KR) 오클랜드 CBD 코트하우스<br>하우스 라인 50, 오클랜드</span>
+                </address>
+            </section>
+            <section class="footer-social" aria-labelledby="footer-social-title">
+                <h2 id="footer-social-title">FOLLOW US</h2>
+                <a href="#" aria-label="Instagram">
+                    <img class="footer-social-icon" src="Assets/selfhst_instagram.png" alt="">
+                    <span>chloehair_nz</span>
+                </a>
+                <a href="#" aria-label="TikTok">
+                    <img class="footer-social-icon" src="Assets/logos_tiktok-icon.png" alt="">
+                    <span>chloehairnz</span>
+                </a>
+            </section>
+        </div>
+    </footer>
+</body>
+</html>

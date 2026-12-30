@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:wght@400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="site-nav.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body class="home-page">
@@ -19,8 +20,20 @@
             </a>
             <div class="nav-links">
                 <a href="#home" aria-current="page">HOME</a>
-                <a href="#gallery">GALLERY</a>
+                <a href="gallery.html">GALLERY</a>
                 <a href="services.html">SERVICES</a>
+            </div>
+            <div class="site-menu">
+                <button class="site-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-menu-panel">
+                    <span class="site-menu-icon" aria-hidden="true"><span></span></span>
+                </button>
+                <button class="site-menu-backdrop" type="button" aria-label="Close navigation menu"></button>
+                <div class="site-menu-panel" id="site-menu-panel" aria-hidden="true">
+                    <a href="#home" aria-current="page">HOME</a>
+                    <a href="gallery.html">GALLERY</a>
+                    <a href="services.html">SERVICES</a>
+                    <a class="site-menu-booking" href="#booking">BOOK NOW</a>
+                </div>
             </div>
         </nav>
     </header>
@@ -127,7 +140,7 @@
                             </button>
                         </div>
                     </article>
-                    <article class="client-review-card">
+                    <article class="client-review-card client-review-card--truncated client-review-card--tablet-compact">
                         <h3>Farheen Rahman</h3>
                         <p>Thank you Chloe, for cutting my hair soo beautifully. I have never cut my hair in NZ before so I was a bit scared. But it all turned out fine. Very clean, skilled and dedicated hairdressers &lt;3 Will come again :)</p>
                         <div class="client-review-footer">
