@@ -418,8 +418,8 @@ html.dialog-open {
 
 .service-duration img {
     display: block;
-    width: 12px;
-    height: 12px;
+    width: 16px;
+    height: 16px;
     object-fit: contain;
 }
 
@@ -466,8 +466,8 @@ html.dialog-open {
 }
 
 .service-dialog .service-duration img {
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
 }
 
 .service-dialog .service-description {
@@ -2217,8 +2217,79 @@ html.dialog-open {
 }
 
 @media (max-width: 1024px) and (orientation: landscape) {
+    :root {
+        --nav-height: 56px;
+        --logo-width: clamp(64px, 9vw, 84px);
+    }
+
     .services-page-header {
         position: static;
+    }
+
+    .booking-button,
+    .nav-links {
+        display: none;
+    }
+
+    .site-menu {
+        display: block;
+    }
+
+    .site-menu-toggle {
+        width: 36px;
+        height: 36px;
+    }
+
+    .site-menu-icon {
+        width: 24px;
+        height: 18px;
+    }
+
+    .site-menu-icon > span {
+        top: 8px;
+    }
+
+    .site-menu.is-open .site-menu-icon::before {
+        top: 8px;
+    }
+
+    .site-menu.is-open .site-menu-icon::after {
+        bottom: 8px;
+    }
+
+    .site-menu-panel {
+        gap: 18px;
+        left: auto;
+        width: min(360px, 100%);
+        overflow-y: auto;
+        padding: calc(var(--nav-height) + 16px) 24px 24px;
+    }
+
+    .site-menu-panel a {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+    .services-page-header {
+        display: contents;
+    }
+
+    .service-filters {
+        position: sticky;
+        top: var(--nav-height);
+        z-index: 5;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 8px 0;
+        background: #fff;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .service-filters::-webkit-scrollbar {
+        display: none;
     }
 }
 

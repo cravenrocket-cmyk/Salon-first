@@ -1,5 +1,6 @@
 const serviceCategoryLinks = document.querySelectorAll(".service-filters a");
 const serviceScrollArea = document.querySelector(".service-scroll-area");
+const usePageScroll = () => window.matchMedia("(max-width: 1024px)").matches;
 
 const updateCurrentServiceCategory = (hash = window.location.hash) => {
     serviceCategoryLinks.forEach((link) => {
@@ -18,6 +19,21 @@ const scrollToServiceCategory = (hash, behavior) => {
         return false;
     }
 
+    if (usePageScroll()) {
+        const siteHeaderHeight = document.querySelector(".site-header").getBoundingClientRect().height;
+        const serviceFilters = document.querySelector(".service-filters");
+        const filtersHeight = getComputedStyle(serviceFilters).position === "sticky"
+            ? serviceFilters.getBoundingClientRect().height
+            : 0;
+
+        window.scrollTo({
+            top: window.scrollY + category.getBoundingClientRect().top - siteHeaderHeight - filtersHeight - 20,
+            behavior
+        });
+
+        return true;
+    }
+
     const scrollAreaTop = serviceScrollArea.getBoundingClientRect().top;
     const categoryTop = category.getBoundingClientRect().top;
     serviceScrollArea.scrollTo({
@@ -32,7 +48,7 @@ const navigateToCurrentServiceCategory = () => {
     const hash = window.location.hash;
     updateCurrentServiceCategory(hash);
 
-    if (scrollToServiceCategory(hash, "auto")) {
+    if (scrollToServiceCategory(hash, "auto") && !usePageScroll()) {
         window.scrollTo(0, 0);
         window.requestAnimationFrame(() => {
             scrollToServiceCategory(hash, "auto");
@@ -49,7 +65,9 @@ serviceCategoryLinks.forEach((link) => {
         event.preventDefault();
         window.history.pushState(null, "", link.hash);
         updateCurrentServiceCategory(link.hash);
-        window.scrollTo(0, 0);
+        if (!usePageScroll()) {
+            window.scrollTo(0, 0);
+        }
 
         const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
             ? "auto"
