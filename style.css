@@ -2178,14 +2178,18 @@ html.dialog-open {
 }
 
 @media (max-width: 1024px) {
+    .services-page {
+        height: auto;
+    }
+
+    .service-scroll-area {
+        flex: 0 0 auto;
+        min-height: auto;
+        overflow: visible;
+    }
+
     .service-filters {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        overflow-y: hidden;
-        padding-bottom: 6px;
-        scrollbar-color: #211917 #eee;
-        scrollbar-width: thin;
-        -webkit-overflow-scrolling: touch;
+        flex-wrap: wrap;
     }
 
     .service-filters a {
@@ -2194,19 +2198,6 @@ html.dialog-open {
         padding: 6px 12px;
         font-size: clamp(16px, 1.6666667vw, 24px);
         white-space: nowrap;
-    }
-
-    .service-filters::-webkit-scrollbar {
-        height: 6px;
-    }
-
-    .service-filters::-webkit-scrollbar-track {
-        background: #eee;
-    }
-
-    .service-filters::-webkit-scrollbar-thumb {
-        border-radius: 3px;
-        background: #211917;
     }
 
     .gallery-service-booking {
@@ -2222,6 +2213,12 @@ html.dialog-open {
     .site-menu-panel {
         left: auto;
         width: 360px;
+    }
+}
+
+@media (max-width: 1024px) and (orientation: landscape) {
+    .services-page-header {
+        position: static;
     }
 }
 
