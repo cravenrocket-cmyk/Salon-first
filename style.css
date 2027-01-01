@@ -271,29 +271,21 @@ html.dialog-open {
 
 .services-page {
     box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    height: calc(100vh - var(--nav-height));
+    height: auto;
     max-width: 1200px;
     margin: var(--nav-height) auto 0;
     padding-top: clamp(32px, 4.1666667vw, 60px);
 }
 
 .services-page-header {
-    position: sticky;
-    top: var(--nav-height);
-    z-index: 5;
-    flex: 0 0 auto;
-    background: #fff;
+    display: contents;
 }
 
 .service-scroll-area {
     box-sizing: border-box;
-    flex: 1 1 auto;
-    min-height: 0;
     width: 100%;
     margin-top: 24px;
-    overflow-y: auto;
+    overflow: visible;
 }
 
 .services-section h1,
@@ -311,11 +303,15 @@ html.dialog-open {
 }
 
 .service-filters {
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 5;
     display: flex;
     flex-wrap: wrap;
     gap: clamp(8px, 1.3888889vw, 20px);
     margin: clamp(24px, 2.7777778vw, 40px) 0 0;
-    padding: 0;
+    padding: 8px 0;
+    background: #fff;
     list-style: none;
 }
 
@@ -961,13 +957,30 @@ html.dialog-open {
     object-fit: cover;
 }
 
+.location-map-link {
+    display: block;
+    border-radius: 8px;
+}
+
+.location-map-link:focus-visible,
+.location-address:focus-visible {
+    outline: 2px solid #211917;
+    outline-offset: 3px;
+}
+
 .location-address {
     display: flex;
     align-items: center;
     gap: 10px;
-    height: 17px;
+    min-height: 22px;
     margin: 24px 0 0;
+    color: #1a1a1a;
     font: 400 14px / 17px "Montserrat", sans-serif;
+    text-decoration: none;
+}
+
+.location-address:hover {
+    text-decoration: underline;
 }
 
 .location-address + .location-address {
@@ -2178,16 +2191,6 @@ html.dialog-open {
 }
 
 @media (max-width: 1024px) {
-    .services-page {
-        height: auto;
-    }
-
-    .service-scroll-area {
-        flex: 0 0 auto;
-        min-height: auto;
-        overflow: visible;
-    }
-
     .service-filters {
         flex-wrap: wrap;
     }
@@ -2220,10 +2223,6 @@ html.dialog-open {
     :root {
         --nav-height: 56px;
         --logo-width: clamp(64px, 9vw, 84px);
-    }
-
-    .services-page-header {
-        position: static;
     }
 
     .booking-button,
@@ -2271,19 +2270,10 @@ html.dialog-open {
 }
 
 @media (max-width: 768px) and (orientation: portrait) {
-    .services-page-header {
-        display: contents;
-    }
-
     .service-filters {
-        position: sticky;
-        top: var(--nav-height);
-        z-index: 5;
         flex-wrap: nowrap;
         overflow-x: auto;
         overflow-y: hidden;
-        padding: 8px 0;
-        background: #fff;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
     }
@@ -2318,8 +2308,8 @@ html.dialog-open {
 
     .gallery-service-copy p {
         margin-top: 12px;
-        font-size: 12px;
-        line-height: 1.25;
+        font-size: 14px;
+        line-height: 1.4;
     }
 
     .gallery-service-copy p + p {
@@ -2328,9 +2318,9 @@ html.dialog-open {
 
     .gallery-service-booking {
         width: min(190px, 60%);
-        height: 26px;
+        height: 40px;
         margin-top: 16px;
-        font-size: 11px;
+        font-size: 14px;
     }
 
     .gallery-service-row > .before-after-comparison,

@@ -1,15 +1,71 @@
 const serviceCategoryLinks = document.querySelectorAll(".service-filters a");
-const serviceScrollArea = document.querySelector(".service-scroll-area");
-const usePageScroll = () => window.matchMedia("(max-width: 1024px)").matches;
 
 const updateCurrentServiceCategory = (hash = window.location.hash) => {
+    let activeLink = null;
+
     serviceCategoryLinks.forEach((link) => {
         if (link.hash === hash) {
             link.setAttribute("aria-current", "location");
+            activeLink = link;
         } else {
             link.removeAttribute("aria-current");
         }
     });
+
+    if (activeLink) {
+        const filters = document.querySelector(".service-filters");
+        const filtersStyles = getComputedStyle(filters);
+        const hasHorizontalOverflow = filtersStyles.overflowX === "auto"
+            && filters.scrollWidth > filters.clientWidth;
+
+        if (hasHorizontalOverflow) {
+            const linkLeft = activeLink.offsetLeft;
+            const linkWidth = activeLink.offsetWidth;
+            const targetLeft = linkLeft - (filters.clientWidth - linkWidth) / 2;
+
+            filters.scrollTo({
+                left: Math.max(0, targetLeft),
+                behavior: "smooth"
+            });
+        }
+    }
+};
+
+const updateCurrentServiceCategoryFromScroll = () => {
+    const categories = document.querySelectorAll(".service-category");
+
+    if (!categories.length) {
+        return;
+    }
+
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        updateCurrentServiceCategory(`#${categories[categories.length - 1].id}`);
+        return;
+    }
+
+    const siteHeader = document.querySelector(".site-header");
+    const serviceFilters = document.querySelector(".service-filters");
+    const targetTop = siteHeader.getBoundingClientRect().height + (
+        getComputedStyle(serviceFilters).position === "sticky"
+            ? serviceFilters.getBoundingClientRect().height
+            : 0
+    ) + 20;
+
+    let currentCategory = categories[0];
+    let smallestDistance = Number.POSITIVE_INFINITY;
+
+    categories.forEach((category) => {
+        const categoryTop = category.getBoundingClientRect().top;
+        const distance = Math.abs(categoryTop - targetTop);
+
+        if (distance < smallestDistance) {
+            smallestDistance = distance;
+            currentCategory = category;
+        }
+    });
+
+    const activeHash = `#${currentCategory.id}`;
+    updateCurrentServiceCategory(activeHash);
 };
 
 const scrollToServiceCategory = (hash, behavior) => {
@@ -19,25 +75,14 @@ const scrollToServiceCategory = (hash, behavior) => {
         return false;
     }
 
-    if (usePageScroll()) {
-        const siteHeaderHeight = document.querySelector(".site-header").getBoundingClientRect().height;
-        const serviceFilters = document.querySelector(".service-filters");
-        const filtersHeight = getComputedStyle(serviceFilters).position === "sticky"
-            ? serviceFilters.getBoundingClientRect().height
-            : 0;
+    const siteHeaderHeight = document.querySelector(".site-header").getBoundingClientRect().height;
+    const serviceFilters = document.querySelector(".service-filters");
+    const filtersHeight = getComputedStyle(serviceFilters).position === "sticky"
+        ? serviceFilters.getBoundingClientRect().height
+        : 0;
 
-        window.scrollTo({
-            top: window.scrollY + category.getBoundingClientRect().top - siteHeaderHeight - filtersHeight - 20,
-            behavior
-        });
-
-        return true;
-    }
-
-    const scrollAreaTop = serviceScrollArea.getBoundingClientRect().top;
-    const categoryTop = category.getBoundingClientRect().top;
-    serviceScrollArea.scrollTo({
-        top: serviceScrollArea.scrollTop + categoryTop - scrollAreaTop - 20,
+    window.scrollTo({
+        top: window.scrollY + category.getBoundingClientRect().top - siteHeaderHeight - filtersHeight - 20,
         behavior
     });
 
@@ -48,12 +93,15 @@ const navigateToCurrentServiceCategory = () => {
     const hash = window.location.hash;
     updateCurrentServiceCategory(hash);
 
-    if (scrollToServiceCategory(hash, "auto") && !usePageScroll()) {
+    if (!hash) {
         window.scrollTo(0, 0);
         window.requestAnimationFrame(() => {
-            scrollToServiceCategory(hash, "auto");
+            window.scrollTo(0, 0);
         });
+        return;
     }
+
+    scrollToServiceCategory(hash, "auto");
 };
 
 serviceCategoryLinks.forEach((link) => {
@@ -65,9 +113,6 @@ serviceCategoryLinks.forEach((link) => {
         event.preventDefault();
         window.history.pushState(null, "", link.hash);
         updateCurrentServiceCategory(link.hash);
-        if (!usePageScroll()) {
-            window.scrollTo(0, 0);
-        }
 
         const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
             ? "auto"
@@ -86,6 +131,23 @@ updateCurrentServiceCategory();
 if (window.location.hash) {
     navigateToCurrentServiceCategory();
 }
+
+let scrollSpyFrame = null;
+
+const scheduleServiceCategoryScrollUpdate = () => {
+    if (scrollSpyFrame !== null) {
+        return;
+    }
+
+    scrollSpyFrame = window.requestAnimationFrame(() => {
+        scrollSpyFrame = null;
+        updateCurrentServiceCategoryFromScroll();
+    });
+};
+
+window.addEventListener("scroll", scheduleServiceCategoryScrollUpdate, { passive: true });
+window.addEventListener("resize", scheduleServiceCategoryScrollUpdate);
+scheduleServiceCategoryScrollUpdate();
 
 const serviceDialog = document.getElementById("service-dialog");
 const serviceDialogTitle = document.getElementById("service-dialog-title");
