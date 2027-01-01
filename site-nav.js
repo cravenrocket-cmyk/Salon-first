@@ -1,3 +1,18 @@
+const updateViewportScrollbarWidth = () => {
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty("--viewport-scrollbar-width", `${scrollbarWidth}px`);
+    document.documentElement.style.setProperty("--viewport-scrollbar-half-width", `${scrollbarWidth / 2}px`);
+};
+
+updateViewportScrollbarWidth();
+window.addEventListener("resize", updateViewportScrollbarWidth);
+window.addEventListener("load", updateViewportScrollbarWidth);
+
+new MutationObserver(updateViewportScrollbarWidth).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"]
+});
+
 document.querySelectorAll(".site-menu").forEach((menu) => {
     const toggle = menu.querySelector(".site-menu-toggle");
     const backdrop = menu.querySelector(".site-menu-backdrop");

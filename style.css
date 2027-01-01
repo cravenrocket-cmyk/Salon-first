@@ -4,6 +4,8 @@
     --nav-gap: clamp(16px, 2.2222222222vw, 32px);
     --nav-font-size: clamp(16px, 1.3888888889vw, 20px);
     --logo-width: clamp(100px, 12.5vw, 180px);
+    --viewport-scrollbar-width: 0px;
+    --viewport-scrollbar-half-width: 0px;
 }
 
 body {
@@ -33,7 +35,7 @@ html.dialog-open {
     z-index: 1000;
     width: 100%;
     height: var(--nav-height);
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.95);
 }
 
 .site-header nav {
@@ -231,8 +233,8 @@ html.dialog-open {
     position: relative;
     display: grid;
     place-items: center;
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
+    width: calc(100vw - var(--viewport-scrollbar-width));
+    margin-left: calc(50% - 50vw + var(--viewport-scrollbar-half-width));
     min-height: 100vh;
     background: #211917 url("Assets/salon-hero-banner.jpg") center / cover no-repeat;
 }
@@ -312,6 +314,7 @@ html.dialog-open {
     margin: clamp(24px, 2.7777778vw, 40px) 0 0;
     padding: 8px 0;
     background: #fff;
+    box-shadow: 0 8px 10px -8px rgb(0 0 0 / 35%);
     list-style: none;
 }
 
@@ -539,7 +542,7 @@ html.dialog-open {
 
 .service-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(16px, 1.3888889vw, 20px);
     margin-top: 40px;
 }
@@ -563,40 +566,83 @@ html.dialog-open {
         max-width: 1200px;
         margin-right: auto;
         margin-left: auto;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
 .service-card {
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
     border-radius: 10px;
     background: #211917;
     color: #fff;
+    text-decoration: none;
     text-align: center;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.service-card:hover,
+.service-card:focus-visible {
+    z-index: 1;
+    transform: scale(1.02);
+    box-shadow: 0 12px 24px 2px rgb(0 0 0 / 25%);
+}
+
+.service-card:focus-visible {
+    outline: 2px solid #211917;
+    outline-offset: 2px;
 }
 
 .service-card > img {
     display: block;
     width: 100%;
-    aspect-ratio: 386 / 412;
+    aspect-ratio: 1;
     object-fit: cover;
 }
 
 .service-card-content {
     box-sizing: border-box;
-    min-height: 219px;
-    padding: 24px 16px 32px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 160px;
+    padding: 16px 18px 14px;
+    text-align: left;
 }
 
 .service-card h2 {
     margin: 0;
-    font: 600 clamp(24px, 2.2222222vw, 32px) / 1.35 "Playfair Display", serif;
+    font: 600 24px / 1.2 "Playfair Display", serif;
 }
 
 .service-card p {
-    max-width: 276px;
-    margin: clamp(10px, 0.9722222vw, 14px) auto 0;
-    font: 500 clamp(14px, 1.1111111vw, 16px) / 23px "Montserrat", sans-serif;
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 14px 0 0;
+    font: 500 13px / 18px "Montserrat", sans-serif;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.service-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgb(255 255 255 / 15%);
+    font-size: 16px;
+}
+
+.service-card-footer strong {
+    font: 500 16px / 20px "Montserrat", sans-serif;
+}
+
+.service-card-arrow {
+    display: block;
+    width: 1.25em;
+    height: auto;
 }
 
 .gallery-service-row {
@@ -844,9 +890,9 @@ html.dialog-open {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 100vw;
+    width: calc(100vw - var(--viewport-scrollbar-width));
     min-height: 680px;
-    margin: 100px 0 0 calc(50% - 50vw);
+    margin: 100px 0 0 calc(50% - 50vw + var(--viewport-scrollbar-half-width));
     padding: 48px var(--page-gutter);
     background: #211917;
     color: #fff;
@@ -873,7 +919,7 @@ html.dialog-open {
 }
 
 .stylists-section p {
-    width: 690px;
+    width: min(100%, 920px);
     max-width: 100%;
     margin-top: 8px;
 }
@@ -1060,9 +1106,9 @@ html.dialog-open {
 
 .site-footer {
     box-sizing: border-box;
-    width: calc(100% + var(--page-gutter) + var(--page-gutter));
+    width: calc(100vw - var(--viewport-scrollbar-width));
     height: auto;
-    margin-left: calc(0px - var(--page-gutter));
+    margin-left: calc(50% - 50vw + var(--viewport-scrollbar-half-width));
     background: #211917;
     color: #fff;
 }
@@ -1334,6 +1380,7 @@ html.dialog-open {
 
 @media (prefers-reduced-motion: reduce) {
     .stylist-card,
+    .service-card,
     .service-detail-card,
     .site-menu-panel,
     .site-menu-backdrop,
@@ -1343,6 +1390,8 @@ html.dialog-open {
         transition: none;
     }
 
+    .service-card:hover,
+    .service-card:focus-visible,
     .service-detail-card:hover,
     .service-detail-card:focus-visible {
         transform: none;
@@ -2046,6 +2095,10 @@ html.dialog-open {
         margin-left: calc(0px - var(--page-gutter));
     }
 
+    .service-cards {
+        grid-template-columns: 1fr;
+    }
+
     .client-review-grid {
         grid-template-columns: 1fr;
     }
@@ -2190,6 +2243,13 @@ html.dialog-open {
     }
 }
 
+@media (min-width: 769px) and (max-height: 700px) {
+    :root {
+        --nav-height: 80px;
+        --logo-width: clamp(90px, 9.5vw, 120px);
+    }
+}
+
 @media (max-width: 1024px) {
     .service-filters {
         flex-wrap: wrap;
@@ -2219,7 +2279,7 @@ html.dialog-open {
     }
 }
 
-@media (max-width: 1024px) and (orientation: landscape) {
+@media (max-width: 768px) and (orientation: landscape) {
     :root {
         --nav-height: 56px;
         --logo-width: clamp(64px, 9vw, 84px);

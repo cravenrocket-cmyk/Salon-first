@@ -80,9 +80,10 @@ const scrollToServiceCategory = (hash, behavior) => {
     const filtersHeight = getComputedStyle(serviceFilters).position === "sticky"
         ? serviceFilters.getBoundingClientRect().height
         : 0;
+    const visibleOffset = siteHeaderHeight + filtersHeight + 20;
 
     window.scrollTo({
-        top: window.scrollY + category.getBoundingClientRect().top - siteHeaderHeight - filtersHeight - 20,
+        top: Math.max(0, window.scrollY + category.getBoundingClientRect().top - visibleOffset),
         behavior
     });
 
@@ -101,7 +102,11 @@ const navigateToCurrentServiceCategory = () => {
         return;
     }
 
-    scrollToServiceCategory(hash, "auto");
+    window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+            scrollToServiceCategory(hash, "auto");
+        });
+    });
 };
 
 serviceCategoryLinks.forEach((link) => {
@@ -131,6 +136,12 @@ updateCurrentServiceCategory();
 if (window.location.hash) {
     navigateToCurrentServiceCategory();
 }
+
+window.addEventListener("load", () => {
+    if (window.location.hash) {
+        navigateToCurrentServiceCategory();
+    }
+});
 
 let scrollSpyFrame = null;
 
