@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:wght@400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
     <script src="site-nav.js" defer></script>
     <script src="services.js" defer></script>
 </head>
@@ -107,6 +108,13 @@
                                     <span>1hr 50min</span>
                                 </p>
                                 <p class="service-description">Short length: $180-$240, Medium length: $240-$280, Long length: $280-$300.</p>
+                                <template class="service-popup-description">
+                                    <ul class="service-description service-description--list">
+                                        <li>Short length: $180-$240</li>
+                                        <li>Medium length: $240-$280</li>
+                                        <li>Long length: $280-$300</li>
+                                    </ul>
+                                </template>
                             </div>
                         </article>
                         <article class="service-detail-card" data-detail="📍 Cancellation Policy&#10;Same-day cancellations or no-shows will incur a cancellation fee of 50% of the scheduled service price.">
@@ -152,6 +160,14 @@
                                     <span>3hr 30min</span>
                                 </p>
                                 <p class="service-description">Short length: $350-370, Medium length: $370-400, Long length: $400-450, Haircut included.</p>
+                                <template class="service-popup-description">
+                                    <ul class="service-description service-description--list">
+                                        <li>Short length: $350-370</li>
+                                        <li>Medium length: $370-400</li>
+                                        <li>Long length: $400-450</li>
+                                        <li>Haircut included.</li>
+                                    </ul>
+                                </template>
                             </div>
                         </article>
                         <article class="service-detail-card" data-detail="The price and time may vary depending on the thickness and length of your hair.&#10;&#10;📍 Cancellation Policy&#10;Same-day cancellations or no-shows will incur a cancellation fee of 50% of the scheduled service price.">
@@ -162,6 +178,14 @@
                                     <span>2hr 15min - 2hr 30min</span>
                                 </p>
                                 <p class="service-description">Short length: $220-240, Medium length: $240-260, Long length: $260-290. Haircut included.</p>
+                                <template class="service-popup-description">
+                                    <ul class="service-description service-description--list">
+                                        <li>Short length: $220-240</li>
+                                        <li>Medium length: $240-260</li>
+                                        <li>Long length: $260-290</li>
+                                        <li>Haircut included.</li>
+                                    </ul>
+                                </template>
                             </div>
                         </article>
                         <article class="service-detail-card" data-detail="If your hair is bleached or still has any remaining bleached sections, perm services are not possible.&#10;&#10;The price and time may vary depending on the thickness and length of your hair.&#10;&#10;A digital perm uses electric rods to apply heat and curl the hair. The electric rollers distribute heat evenly, making the perm last longer (2-3 times longer than a normal perm).&#10;&#10;It creates elastic and natural curls, usually forming large and soft waves.&#10;&#10;📍 Cancellation Policy&#10;Same-day cancellations or no-shows will incur a cancellation fee of 50% of the scheduled service price.">
@@ -172,6 +196,14 @@
                                     <span>3hr</span>
                                 </p>
                                 <p class="service-description">Short length: $280-320, Medium length: $320-360, Long length: $360-400. Haircut included.</p>
+                                <template class="service-popup-description">
+                                    <ul class="service-description service-description--list">
+                                        <li>Short length: $280-320</li>
+                                        <li>Medium length: $320-360</li>
+                                        <li>Long length: $360-400</li>
+                                        <li>Haircut included.</li>
+                                    </ul>
+                                </template>
                             </div>
                         </article>
                         <article class="service-detail-card" data-detail="📍 Cancellation Policy&#10;Same-day cancellations or no-shows will incur a cancellation fee of 50% of the scheduled service price.">
@@ -192,6 +224,14 @@
                                     <span>2hr 30min</span>
                                 </p>
                                 <p class="service-description">Short length: $240-270, Medium length: $270-300, Long length: $300-330. Haircut included.</p>
+                                <template class="service-popup-description">
+                                    <ul class="service-description service-description--list">
+                                        <li>Short length: $240-270</li>
+                                        <li>Medium length: $270-300</li>
+                                        <li>Long length: $300-330</li>
+                                        <li>Haircut included.</li>
+                                    </ul>
+                                </template>
                             </div>
                         </article>
                         <article class="service-detail-card" data-detail="📍 Cancellation Policy&#10;Same-day cancellations or no-shows will incur a cancellation fee of 50% of the scheduled service price.">
@@ -212,6 +252,14 @@
                                     <span>2hr</span>
                                 </p>
                                 <p class="service-description">Short length: $200-240, Medium length: $240-280, Long length: $280-320. Haircut included.</p>
+                                <template class="service-popup-description">
+                                    <ul class="service-description service-description--list">
+                                        <li>Short length: $200-240</li>
+                                        <li>Medium length: $240-280</li>
+                                        <li>Long length: $280-320</li>
+                                        <li>Haircut included.</li>
+                                    </ul>
+                                </template>
                             </div>
                         </article>
                     </div>
@@ -257,7 +305,7 @@
             <img src="Assets/duration.png" alt="">
             <span id="service-dialog-duration"></span>
         </p>
-        <p class="service-description" id="service-dialog-description"></p>
+        <div id="service-dialog-description"></div>
         <p class="service-description" id="service-dialog-detail" hidden></p>
         <a class="service-dialog-booking" href="https://www.fresha.com/en-GB/a/chloe-hair-auckland-50-courthouse-lane-z16j9jc2/booking?allOffer=true&amp;cartId=8b27d1f6-215b-4f77-961b-7d43bbd6375f">Book Now</a>
     </dialog>

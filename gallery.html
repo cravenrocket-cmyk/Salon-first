@@ -8,7 +8,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:wght@400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
     <script src="site-nav.js" defer></script>
+    <script src="text-reveal.js" defer></script>
     <script src="gallery.js" defer></script>
 </head>
 <body>
@@ -42,9 +46,9 @@
             <h1 class="visually-hidden" id="gallery-title">Gallery</h1>
             <article class="gallery-service-row">
                 <div class="gallery-service-copy">
-                    <h2>Women’s Haircut</h2>
-                    <p>Fixed price for short, medium, and long hair. Iron Curl styling is included in the price.</p>
-                    <p>Additional time of about 15 minutes may be required depending on the hair length and style without charges.</p>
+                    <h2 data-text-reveal>Women’s Haircut</h2>
+                    <p data-text-reveal>Fixed price for short, medium, and long hair. Iron Curl styling is included in the price.</p>
+                    <p data-text-reveal>Additional time of about 15 minutes may be required depending on the hair length and style without charges.</p>
                     <a class="gallery-service-booking" href="https://www.fresha.com/en-GB/a/chloe-hair-auckland-50-courthouse-lane-z16j9jc2/booking?allOffer=true&amp;cartId=8b27d1f6-215b-4f77-961b-7d43bbd6375f">Book Now</a>
                 </div>
                 <div class="before-after-comparison">
@@ -70,15 +74,15 @@
                     <span class="before-after-label before-after-label--after" aria-hidden="true">After</span>
                 </div>
                 <div class="gallery-service-copy">
-                    <h2>Men’s Haircut</h2>
-                    <p>Shampoo and Dry is included in the price.</p>
+                    <h2 data-text-reveal>Men’s Haircut</h2>
+                    <p data-text-reveal>Shampoo and Dry is included in the price.</p>
                     <a class="gallery-service-booking" href="https://www.fresha.com/en-GB/a/chloe-hair-auckland-50-courthouse-lane-z16j9jc2/booking?allOffer=true&amp;cartId=8b27d1f6-215b-4f77-961b-7d43bbd6375f">Book Now</a>
                 </div>
             </article>
             <article class="gallery-service-row">
                 <div class="gallery-service-copy">
-                    <h2>Colour</h2>
-                    <p>Price and time may vary depending on your hair length and the colour you want to achieve. If you're unsure whether your desired colour will require bleaching, please feel free to contact us.</p>
+                    <h2 data-text-reveal>Colour</h2>
+                    <p data-text-reveal>Price and time may vary depending on your hair length and the colour you want to achieve. If you're unsure whether your desired colour will require bleaching, please feel free to contact us.</p>
                     <a class="gallery-service-booking" href="https://www.fresha.com/en-GB/a/chloe-hair-auckland-50-courthouse-lane-z16j9jc2/booking?allOffer=true&amp;cartId=8b27d1f6-215b-4f77-961b-7d43bbd6375f">Book Now</a>
                 </div>
                 <img class="gallery-service-image" src="Assets/color.jpg" alt="Hair colour treatment in progress">
@@ -86,17 +90,17 @@
             <article class="gallery-service-row gallery-service-row--image-first">
                 <img class="gallery-service-image" src="Assets/perm before.jpg" alt="Hair before a perm service">
                 <div class="gallery-service-copy">
-                    <h2>Perms</h2>
-                    <p>The price and time may vary depending on the thickness and length of your hair.</p>
-                    <p>If your hair is bleached or still has any remaining bleached sections, perm services are not possible.</p>
+                    <h2 data-text-reveal>Perms</h2>
+                    <p data-text-reveal>The price and time may vary depending on the thickness and length of your hair.</p>
+                    <p data-text-reveal>If your hair is bleached or still has any remaining bleached sections, perm services are not possible.</p>
                     <a class="gallery-service-booking" href="https://www.fresha.com/en-GB/a/chloe-hair-auckland-50-courthouse-lane-z16j9jc2/booking?allOffer=true&amp;cartId=8b27d1f6-215b-4f77-961b-7d43bbd6375f">Book Now</a>
                 </div>
             </article>
             <article class="gallery-service-row">
                 <div class="gallery-service-copy">
-                    <h2>Hair Extension</h2>
-                    <p>We use premium high-quality hair nano-tip extensions, which are very comfortable and lightweight. They cause minimal pressure, so you can comfortably lie down or rest your head without much discomfort.</p>
-                    <p>Perm or colour services can be done before the extension, and both the length and overall design can be customised to suit your preferred style.</p>
+                    <h2 data-text-reveal>Hair Extension</h2>
+                    <p data-text-reveal>We use premium high-quality hair nano-tip extensions, which are very comfortable and lightweight. They cause minimal pressure, so you can comfortably lie down or rest your head without much discomfort.</p>
+                    <p data-text-reveal>Perm or colour services can be done before the extension, and both the length and overall design can be customised to suit your preferred style.</p>
                     <a class="gallery-service-booking" href="https://www.fresha.com/en-GB/a/chloe-hair-auckland-50-courthouse-lane-z16j9jc2/booking?allOffer=true&amp;cartId=8b27d1f6-215b-4f77-961b-7d43bbd6375f">Book Now</a>
                 </div>
                 <div class="before-after-comparison">

@@ -1,4 +1,29 @@
 const serviceCategoryLinks = document.querySelectorAll(".service-filters a");
+const serviceCategoryOffset = 36;
+const servicesPage = document.querySelector(".services-page");
+const serviceFilters = document.querySelector(".service-filters");
+const serviceDetailCards = document.querySelectorAll(".service-detail-card");
+
+const updateServiceFilterState = () => {
+    const filtersBounds = serviceFilters.getBoundingClientRect();
+    const filtersStyles = getComputedStyle(serviceFilters);
+    const stickyTop = Number.parseFloat(filtersStyles.top);
+    const filtersAreStuck = filtersStyles.position === "sticky"
+        && filtersBounds.top <= stickyTop;
+    const shadowWidth = Number.parseFloat(getComputedStyle(serviceFilters, "::after").width);
+    const shadowRight = filtersBounds.left + shadowWidth;
+    const hasCardsUnderneath = Array.from(serviceDetailCards).some((card) => {
+        const cardBounds = card.getBoundingClientRect();
+
+        return cardBounds.bottom > filtersBounds.bottom
+            && cardBounds.top < filtersBounds.bottom
+            && cardBounds.right > filtersBounds.left
+            && cardBounds.left < shadowRight;
+    });
+
+    servicesPage.classList.toggle("filters-stuck", filtersAreStuck);
+    serviceFilters.classList.toggle("has-cards-underneath", hasCardsUnderneath);
+};
 
 const updateCurrentServiceCategory = (hash = window.location.hash) => {
     let activeLink = null;
@@ -49,7 +74,7 @@ const updateCurrentServiceCategoryFromScroll = () => {
         getComputedStyle(serviceFilters).position === "sticky"
             ? serviceFilters.getBoundingClientRect().height
             : 0
-    ) + 20;
+    ) + serviceCategoryOffset;
 
     let currentCategory = categories[0];
     let smallestDistance = Number.POSITIVE_INFINITY;
@@ -80,7 +105,7 @@ const scrollToServiceCategory = (hash, behavior) => {
     const filtersHeight = getComputedStyle(serviceFilters).position === "sticky"
         ? serviceFilters.getBoundingClientRect().height
         : 0;
-    const visibleOffset = siteHeaderHeight + filtersHeight + 20;
+    const visibleOffset = siteHeaderHeight + filtersHeight + serviceCategoryOffset;
 
     window.scrollTo({
         top: Math.max(0, window.scrollY + category.getBoundingClientRect().top - visibleOffset),
@@ -131,11 +156,8 @@ serviceCategoryLinks.forEach((link) => {
 
 window.addEventListener("hashchange", navigateToCurrentServiceCategory);
 window.addEventListener("popstate", navigateToCurrentServiceCategory);
-updateCurrentServiceCategory();
-
-if (window.location.hash) {
-    navigateToCurrentServiceCategory();
-}
+window.history.scrollRestoration = "manual";
+navigateToCurrentServiceCategory();
 
 window.addEventListener("load", () => {
     if (window.location.hash) {
@@ -152,12 +174,14 @@ const scheduleServiceCategoryScrollUpdate = () => {
 
     scrollSpyFrame = window.requestAnimationFrame(() => {
         scrollSpyFrame = null;
+        updateServiceFilterState();
         updateCurrentServiceCategoryFromScroll();
     });
 };
 
 window.addEventListener("scroll", scheduleServiceCategoryScrollUpdate, { passive: true });
 window.addEventListener("resize", scheduleServiceCategoryScrollUpdate);
+window.addEventListener("load", scheduleServiceCategoryScrollUpdate);
 scheduleServiceCategoryScrollUpdate();
 
 const serviceDialog = document.getElementById("service-dialog");
@@ -173,9 +197,34 @@ const openServiceDialog = (card) => {
 
     serviceDialogTitle.textContent = title.textContent;
     serviceDialogDuration.textContent = duration.textContent;
-    serviceDialogDescription.textContent = card.querySelector(".service-description").textContent;
-    serviceDialogDetail.textContent = card.dataset.detail || "";
-    serviceDialogDetail.hidden = !card.dataset.detail;
+    const descriptionTemplate = card.querySelector(".service-popup-description");
+    const description = descriptionTemplate
+        ? descriptionTemplate.content.firstElementChild.cloneNode(true)
+        : card.querySelector(".service-description").cloneNode(true);
+    serviceDialogDescription.replaceChildren(description);
+    const detailText = card.dataset.detail || "";
+    const cancellationPolicyLabel = "📍 Cancellation Policy";
+    const cancellationPolicyIndex = detailText.indexOf(cancellationPolicyLabel);
+    serviceDialogDetail.replaceChildren();
+
+    if (cancellationPolicyIndex === -1) {
+        serviceDialogDetail.textContent = detailText;
+    } else {
+        const additionalDetails = detailText.slice(0, cancellationPolicyIndex).trim();
+        const cancellationPolicy = detailText.slice(cancellationPolicyIndex).trim();
+        serviceDialogDetail.textContent = additionalDetails;
+
+        if (additionalDetails) {
+            serviceDialogDetail.append(document.createTextNode("\n\n"));
+        }
+
+        const cancellationPolicyElement = document.createElement("span");
+        cancellationPolicyElement.className = "service-dialog-cancellation-policy";
+        cancellationPolicyElement.textContent = cancellationPolicy;
+        serviceDialogDetail.append(cancellationPolicyElement);
+    }
+
+    serviceDialogDetail.hidden = !detailText;
     serviceDialog.showModal();
     document.documentElement.classList.add("dialog-open");
 };

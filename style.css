@@ -2,7 +2,7 @@
     --page-gutter: clamp(24px, 8.3333333333vw, 120px);
     --nav-height: clamp(96px, 8.8194444444vw, 127px);
     --nav-gap: clamp(16px, 2.2222222222vw, 32px);
-    --nav-font-size: clamp(16px, 1.3888888889vw, 20px);
+    --nav-font-size: clamp(15px, 1.25vw, 18px);
     --logo-width: clamp(100px, 12.5vw, 180px);
     --viewport-scrollbar-width: 0px;
     --viewport-scrollbar-half-width: 0px;
@@ -35,7 +35,18 @@ html.dialog-open {
     z-index: 1000;
     width: 100%;
     height: var(--nav-height);
-    background-color: rgba(255, 255, 255, 0.95);
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+}
+
+.site-header::after {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background-color: #fff;
+    content: "";
 }
 
 .site-header nav {
@@ -273,6 +284,7 @@ html.dialog-open {
 
 .services-page {
     box-sizing: border-box;
+    container-type: inline-size;
     height: auto;
     max-width: 1200px;
     margin: var(--nav-height) auto 0;
@@ -286,7 +298,7 @@ html.dialog-open {
 .service-scroll-area {
     box-sizing: border-box;
     width: 100%;
-    margin-top: 24px;
+    margin-top: 0px;
     overflow: visible;
 }
 
@@ -305,26 +317,51 @@ html.dialog-open {
 }
 
 .service-filters {
+    box-sizing: border-box;
     position: sticky;
     top: var(--nav-height);
     z-index: 5;
     display: flex;
     flex-wrap: wrap;
+    width: 100%;
     gap: clamp(8px, 1.3888889vw, 20px);
-    margin: clamp(24px, 2.7777778vw, 40px) 0 0;
-    padding: 8px 0;
+    margin: 20px 0 0;
+    padding: 20px 0;
     background: #fff;
-    box-shadow: 0 8px 10px -8px rgb(0 0 0 / 35%);
+    box-shadow: none;
     list-style: none;
+}
+
+.service-filters::after {
+    position: absolute;
+    right: auto;
+    bottom: 0;
+    left: 0;
+    width: min(100%, 488px);
+    height: 100%;
+    opacity: 0;
+    box-shadow: 0 8px 10px -8px rgb(0 0 0 / 35%);
+    content: "";
+    pointer-events: none;
+}
+
+.service-filters.has-cards-underneath::after {
+    opacity: 1;
+}
+
+@container (min-width: 992px) {
+    .service-filters::after {
+        width: 992px;
+    }
 }
 
 .service-filters a {
     display: inline-block;
     border: 1px solid #d2d2d2;
-    border-radius: 3px;
-    padding: 3px 10px;
+    border-radius: 8px;
+    padding: 2.25px 7.5px;
     color: #1a1a1a;
-    font: 400 clamp(14px, 1.6666667vw, 24px) / 1.2 "Montserrat", sans-serif;
+    font: 400 clamp(10.5px, 1.25vw, 18px) / 1.2 "Montserrat", sans-serif;
     text-decoration: none;
     transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
@@ -343,15 +380,19 @@ html.dialog-open {
 
 .service-categories {
     max-width: 992px;
-    margin-top: 40px;
+    margin-top: 0px;
 }
 
 .service-category + .service-category {
     margin-top: 28px;
 }
 
+.services-page:not(.filters-stuck) .service-category + .service-category {
+    margin-top: 10.5px;
+}
+
 .service-category {
-    scroll-margin-top: 20px;
+    scroll-margin-top: 36px;
 }
 
 .service-category h2 {
@@ -433,6 +474,19 @@ html.dialog-open {
     -webkit-line-clamp: 2;
 }
 
+.service-description--list {
+    display: block;
+    overflow: visible;
+    padding-left: 18px;
+    list-style: disc;
+    -webkit-box-orient: initial;
+    -webkit-line-clamp: unset;
+}
+
+.service-description--list li + li {
+    margin-top: 2px;
+}
+
 .service-dialog {
     position: fixed;
     box-sizing: border-box;
@@ -450,7 +504,7 @@ html.dialog-open {
 }
 
 .service-dialog::backdrop {
-    background: rgb(0 0 0 / 80%);
+    background: rgb(0 0 0 / 25%);
 }
 
 .service-dialog h2 {
@@ -473,9 +527,14 @@ html.dialog-open {
     display: block;
     overflow: visible;
     margin: 0;
+    color: #1a1a1a;
     font: 400 14px / 20px "Montserrat", sans-serif;
     -webkit-box-orient: initial;
     -webkit-line-clamp: unset;
+}
+
+.service-dialog-cancellation-policy {
+    color: #858585;
 }
 
 .service-dialog #service-dialog-detail {
@@ -485,6 +544,10 @@ html.dialog-open {
 
 .service-dialog #service-dialog-detail[hidden] {
     display: none;
+}
+
+.service-dialog #service-dialog-description {
+    margin: 0;
 }
 
 .service-dialog-close {
@@ -545,6 +608,12 @@ html.dialog-open {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(16px, 1.3888889vw, 20px);
     margin-top: 40px;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .service-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (min-width: 1440px) {
@@ -927,7 +996,7 @@ html.dialog-open {
 .stylist-cards {
     display: flex;
     gap: clamp(12px, 1.3888889vw, 20px);
-    margin-top: 34px;
+    margin-top: 40px;
 }
 
 .client-reviews-section {
@@ -1001,11 +1070,18 @@ html.dialog-open {
     height: 402px;
     border-radius: 8px;
     object-fit: cover;
+    transition: transform 320ms ease;
 }
 
 .location-map-link {
     display: block;
+    overflow: hidden;
     border-radius: 8px;
+}
+
+.location-map-link:hover .location-map,
+.location-map-link:focus-visible .location-map {
+    transform: scale(1.05);
 }
 
 .location-map-link:focus-visible,
@@ -1245,6 +1321,10 @@ html.dialog-open {
     transition: transform 180ms ease;
 }
 
+.client-review-card--revealing {
+    transition: none;
+}
+
 .client-review-card:hover {
     z-index: 1;
     transform: scale(1.02);
@@ -1386,8 +1466,14 @@ html.dialog-open {
     .site-menu-backdrop,
     .site-menu-icon::before,
     .site-menu-icon::after,
-    .site-menu-icon > span {
+    .site-menu-icon > span,
+    .location-map {
         transition: none;
+    }
+
+    .location-map-link:hover .location-map,
+    .location-map-link:focus-visible .location-map {
+        transform: none;
     }
 
     .service-card:hover,
@@ -2250,6 +2336,31 @@ html.dialog-open {
     }
 }
 
+@media (min-width: 769px) {
+    .site-header nav {
+        width: 100%;
+        max-width: none;
+        padding-inline: clamp(24px, 3vw, 48px);
+    }
+}
+
+@media (min-width: 1280px) and (min-aspect-ratio: 17/10) {
+    :root {
+        --nav-height: 88px;
+        --nav-gap: clamp(20px, 2.5vw, 36px);
+        --logo-width: clamp(92px, 7.2vw, 120px);
+    }
+
+    .site-header nav {
+        padding-block: 4px;
+    }
+
+    .booking-button img {
+        width: 128px;
+        height: 48px;
+    }
+}
+
 @media (max-width: 1024px) {
     .service-filters {
         flex-wrap: wrap;
@@ -2257,9 +2368,9 @@ html.dialog-open {
 
     .service-filters a {
         flex: 0 0 auto;
-        border-radius: 3px;
-        padding: 6px 12px;
-        font-size: clamp(16px, 1.6666667vw, 24px);
+        border-radius: 8px;
+        padding: 4.5px 9px;
+        font-size: clamp(12px, 1.25vw, 18px);
         white-space: nowrap;
     }
 
@@ -2336,6 +2447,11 @@ html.dialog-open {
         overflow-y: hidden;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
+        box-shadow: 0 8px 10px -8px rgb(0 0 0 / 35%);
+    }
+
+    .service-filters::after {
+        display: none;
     }
 
     .service-filters::-webkit-scrollbar {

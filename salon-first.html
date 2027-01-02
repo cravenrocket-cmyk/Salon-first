@@ -8,7 +8,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:wght@400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
     <script src="site-nav.js" defer></script>
+    <script src="text-reveal.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body class="home-page">
@@ -114,12 +118,12 @@
             <a href="services.html"><img class="view-more" src="Assets/view more button.png" alt="View More"></a>
         </section>
         <section class="about-section" id="about">
-            <h2>About Us</h2>
-            <p>At Chloe Hair, we focus on creating a welcoming, relaxed space where you can feel comfortable, listened to, and confident in every visit. Our experienced team takes a thoughtful, personalized approach, ensuring you leave feeling refreshed and well cared for. It's all about quality, consistency, and an experience that makes you feel your best.</p>
+            <h2 data-text-reveal>About Us</h2>
+            <p data-text-reveal>At Chloe Hair, we focus on creating a welcoming, relaxed space where you can feel comfortable, listened to, and confident in every visit. Our experienced team takes a thoughtful, personalized approach, ensuring you leave feeling refreshed and well cared for. It's all about quality, consistency, and an experience that makes you feel your best.</p>
         </section>
         <section class="stylists-section" id="stylists">
-            <h1>STYLISTS</h1>
-            <p>Our experienced team takes a thoughtful, personalized approach, ensuring you leave feeling refreshed and well cared for.</p>
+            <h1 data-text-reveal>STYLISTS</h1>
+            <p data-text-reveal>Our experienced team takes a thoughtful, personalized approach, ensuring you leave feeling refreshed and well cared for.</p>
             <div class="stylist-cards">
                 <article class="stylist-card">
                     <img class="stylist-card-image" src="Assets/chloe.jpeg" alt="Chloe, stylist">
